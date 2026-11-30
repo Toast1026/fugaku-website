@@ -1,616 +1,4186 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 基礎 SEO 標籤 -->
   <title>富嶽複材科技 | 3D列印代工・工程繪圖・無人機拓樸輕量化</title>
   <meta name="description" content="富嶽複材科技提供專業 3D 列印代工、碳纖維複材輸出、3D 繪圖建模與無人機結構拓樸輕量化服務。1件起印，最快 24H 出貨，歡迎線上即時估價！">
   <meta name="keywords" content="3D列印代工, 碳纖維列印, PA-CF, 無人機輕量化, 拓樸優化, 逆向工程, 3D繪圖, 富嶽複材">
+  <meta name="theme-color" content="#020617">
   <link rel="canonical" href="https://fugaku.tw/">
 
-  <!-- Open Graph / LINE / Facebook 分頁連結卡片圖文設定 -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fugaku.tw/">
   <meta property="og:title" content="富嶽複材科技 | 3D列印代工・工程繪圖・無人機拓樸輕量化">
   <meta property="og:description" content="提供專業 3D 列印代工、高強度碳纖複材輸出與無人機輕量化服務。1件起印，線上即時試算估價！">
-  <meta property="og:image" content="https://fugaku.tw/favicon.png"> 
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
+  <meta property="og:image" content="https://www.fugaku.tw/logo.jpg">
+
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <link rel="apple-touch-icon" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --faint: #7c8ea3;
+      --paper: #020617;
+      --field: #0f172a;
+      --line: #1e293b;
+      --seal: #22d3ee;
+      --seal-deep: #67e8f9;
+      --on-accent: #042433;
+      --viewport: #0f172a;
+      --hud-line: #1e293b;
+      --hud-text: #e2e8f0;
+      --hud-dim: #94a3b8;
+      --danger: #fca5a5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      padding-top: 65px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color-scheme: dark;
+    }
+    ::selection { background: #155e75; color: #ecfeff; }
+    ::placeholder { color: #64748b; }
+    img { max-width: 100%; }
+    a { color: inherit; }
+    button, input, select, textarea { font-family: inherit; }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      z-index: 40;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 8px 12px;
+      text-decoration: none;
+    }
+    .skip:focus { top: 8px; }
+    .wrap {
+      width: min(1080px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+    .site-head {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      background: #0b1224;
+      border-bottom: 1px solid #1e293b;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .head-inner {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      flex: 0 0 auto;
+    }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      display: block;
+      background: #fff;
+    }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-copy strong { font-size: 15px; font-weight: 600; letter-spacing: 0.08em; }
+    .brand-copy span { font-size: 11px; color: var(--muted); }
+    .site-nav { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+    .site-nav a { text-decoration: none; font-size: 14px; color: var(--muted); }
+    .site-nav a:hover { color: var(--ink); }
+    .head-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-toggle {
+      display: none;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--seal);
+      background: var(--seal);
+      color: var(--on-accent);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--seal-deep); border-color: var(--seal-deep); }
+    .btn.small { height: 36px; padding: 0 14px; font-size: 13px; letter-spacing: 0.08em; }
+    .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .btn.ghost:hover { background: var(--ink); color: var(--paper); }
+    .btn.block { width: 100%; border: 0; }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--seal);
+      outline-offset: 3px;
+    }
+
+    .hero { padding: 56px 0 36px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: 48px;
+      align-items: end;
+    }
+    .kicker {
+      margin: 0;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--seal);
+    }
+    h1, h2, h3 { font-weight: 600; letter-spacing: 0.01em; }
+    h1 {
+      margin: 12px 0 16px;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.18;
+    }
+    h2 { margin: 8px 0 12px; font-size: clamp(28px, 3vw, 36px); line-height: 1.3; }
+    h3 { margin: 0; font-size: 18px; }
+    .hero-lead, .lede { margin: 0; color: var(--muted); }
+    .hero-lead { max-width: 38em; font-size: 17px; }
+    .lede { max-width: 40em; font-size: 15px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+    .plate { background: var(--viewport); color: var(--hud-text); padding: 22px 22px 16px; border: 1px solid #155e75; border-top: 2px solid var(--seal); }
+    .plate-top, .plate-spec li, .slip dl div, .slip-total {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .plate-top {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hud-line);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--hud-dim);
+    }
+    .dims {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px 0 14px;
+      border-bottom: 1px solid var(--hud-line);
+    }
+    .dims div { display: flex; align-items: baseline; gap: 8px; }
+    .dims i, .dims .unit, .plate-spec b, .slip dd, .slip-total strong, .stat-num, .idx, .steps span {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-style: normal;
+    }
+    .dims i { font-size: 12px; }
+    .dims b { font-size: clamp(28px, 3vw, 40px); font-weight: 500; letter-spacing: -0.04em; font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .dims .unit { margin-left: auto; color: var(--hud-dim); font-size: 12px; }
+    .ax-x { color: #e7a39a; }
+    .ax-y { color: #c5d4b4; }
+    .ax-z { color: #e4cb96; }
+    .plate-spec { list-style: none; margin: 0; padding: 4px 0 0; }
+    .plate-spec li { padding: 7px 0; color: var(--hud-dim); font-size: 14px; }
+    .plate-spec b { color: var(--hud-text); font-weight: 500; font-size: 14px; }
+    .plate-mat {
+      margin: 8px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--hud-line);
+      color: var(--hud-dim);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .rule-grid {
+      width: min(1080px, calc(100% - 48px));
+      margin: 8px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .rule-grid article { padding: 20px 18px 22px; }
+    .rule-grid article + article { border-left: 1px solid var(--line); }
+    .idx { margin: 0 0 10px; color: var(--seal); font-size: 12px; }
+    .rule-grid h3 { margin-bottom: 4px; }
+    .rule-grid p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .band .wrap { padding: 64px 0; }
+    .band ~ .band .wrap { border-top: 1px solid var(--line); }
+    .band.dark { background: var(--viewport); color: var(--hud-text); }
+    .band.dark .wrap, .band.dark + .band .wrap { border-top: 0; }
+    .sec-head { margin-bottom: 28px; }
+
+    .sheet { margin: 0; }
+    .sheet div {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 22px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+    .sheet dt {
+      margin: 0;
+      padding-top: 4px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .sheet dd { margin: 0; }
+    .sheet strong { display: block; margin-bottom: 4px; font-size: 20px; font-weight: 600; }
+    .sheet span { color: var(--muted); font-size: 14px; }
+
+    .svc { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); }
+    .svc article { padding: 28px 26px 22px; }
+    .svc article + article { border-left: 1px solid var(--line); }
+    .svc .num { margin: 0 0 8px; color: var(--seal); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; }
+    .svc h3 { font-size: 22px; margin-bottom: 10px; }
+    .svc p { margin: 0; color: var(--muted); font-size: 15px; }
+    .ticks { list-style: none; margin: 22px 0 0; padding: 0; }
+    .ticks li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+    .svc article.ink { background: #0f172a; color: var(--hud-text); }
+    .svc article.ink p, .svc article.ink .ticks li { color: var(--hud-dim); }
+    .svc article.ink h3 { color: var(--hud-text); }
+    .svc article.ink .ticks li { border-top-color: var(--hud-line); }
+
+    .drone {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .stat-num {
+      margin: 14px 0 8px;
+      font-size: clamp(52px, 5vw, 76px);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      color: var(--hud-text);
+    }
+    .stat-num span { font-size: 0.42em; letter-spacing: 0; }
+    .stat-label { margin: 0; color: var(--hud-dim); font-size: 14px; }
+    .drone-copy p { margin: 0 0 18px; color: var(--hud-dim); }
+    .drone-copy h2 { color: var(--hud-text); }
+    .uses { list-style: none; margin: 0 0 22px; padding: 0; }
+    .uses li { padding: 10px 0; border-top: 1px solid var(--hud-line); color: var(--hud-dim); font-size: 14px; }
+    .uses b { display: inline-block; min-width: 8em; color: var(--hud-text); font-weight: 600; }
+
+    .quote-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .linkish {
+      border: 0;
+      background: none;
+      padding: 0 0 4px;
+      color: var(--seal);
+      font-size: 14px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .quote-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.75fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .fields { display: grid; gap: 14px; }
+    .pair, .dual.is-on { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field > span, .drop-title { font-size: 13px; color: var(--muted); }
+    .req { color: var(--seal); }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--field);
+      color: var(--ink);
+      font-size: 16px;
+      padding: 10px 12px;
+      border-radius: 0;
+    }
+    input[type="number"] { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    textarea { resize: vertical; min-height: 108px; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--seal); }
+    .dual { display: none; }
+    .dual.is-on {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--seal);
+      background: #0f172a;
+    }
+    .slip {
+      position: sticky;
+      top: 84px;
+      background: var(--viewport);
+      color: var(--hud-text);
+      padding: 20px 20px 16px;
+      border: 1px solid #155e75;
+      border-top: 2px solid var(--seal);
+    }
+    .slip-k, .slip-rate, .slip-fine { margin: 0; color: var(--hud-dim); }
+    .slip-k {
+      margin-bottom: 12px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+    .slip dl { margin: 0; }
+    .slip dl div { padding: 8px 0; border-top: 1px solid var(--hud-line); font-size: 14px; }
+    .slip dt { color: var(--hud-dim); }
+    .slip dd { margin: 0; }
+    .slip-rate { margin-top: 10px; font-size: 12px; }
+    .slip-total { margin: 0 0 4px; }
+    .slip-total strong { font-size: 34px; font-weight: 500; letter-spacing: -0.03em; color: var(--seal); }
+    .slip-fine { margin-top: 10px; font-size: 12px; line-height: 1.6; }
+    .price-fold { margin-top: 8px; }
+    .price-fold summary { padding: 14px 0; cursor: pointer; font-size: 14px; }
+    .price-fold summary::-webkit-details-marker { display: none; }
+    .price-note { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+    th { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0.06em; }
+    td { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; }
+    tr.is-picked { background: rgba(34, 211, 238, 0.12); color: #67e8f9; font-weight: 600; }
+
+    .faq details { border-top: 1px solid var(--line); }
+    .faq details:last-child { border-bottom: 1px solid var(--line); }
+    .faq summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); font-weight: 400; }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details p { margin: 0 0 16px; max-width: 62em; color: var(--muted); font-size: 15px; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .steps { list-style: none; margin: 22px 0 0; padding: 0; }
+    .steps li {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 8px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .steps span { color: var(--seal); font-size: 12px; padding-top: 4px; }
+    .company-links { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
+    .company-links a { color: var(--ink); }
+    .drop {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px;
+      border: 1px dashed #334155;
+      background: var(--field);
+      cursor: pointer;
+    }
+    .drop:hover { border-color: var(--seal); }
+    .drop input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      border: 0;
+    }
+    #fileChosen { font-size: 14px; color: var(--ink); }
+    .hint { font-size: 12px; line-height: 1.5; color: var(--faint); }
+    .note { margin: 0; padding: 12px 14px; font-size: 14px; }
+    .note.ok { background: #052e1b; color: #86efac; }
+    .note.bad { background: #450a0a; color: #fca5a5; }
+
+    .site-foot { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+    .foot-inner { display: flex; justify-content: space-between; gap: 24px; }
+    .site-foot strong { display: block; color: var(--ink); font-weight: 600; letter-spacing: 0.04em; }
+    .site-foot p { margin: 2px 0; }
+    .foot-meta { text-align: right; }
+    .foot-links { display: flex; justify-content: flex-end; gap: 16px; margin-bottom: 6px; }
+    .foot-links a { color: var(--ink); text-decoration: none; }
+    .foot-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .line-tab {
+      position: fixed;
+      right: 0;
+      top: 42%;
+      z-index: 30;
+      padding: 14px 10px;
+      background: #06c755;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      writing-mode: vertical-rl;
+    }
+    .line-tab:hover { background: #05a348; }
+
+    @media (max-width: 720px) {
+      .head-actions { margin-left: auto; }
+      .nav-toggle { display: inline-flex; align-items: center; }
+      .site-nav {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        margin: 0;
+        padding: 0 24px 8px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+      .site-nav.open { display: flex; }
+      .site-nav a { padding: 13px 0; border-top: 1px solid var(--line); color: var(--ink); }
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .drone, .quote-layout, .contact-grid { grid-template-columns: 1fr; }
+      .slip { position: static; }
+    }
+    @media (max-width: 1200px) {
+      .line-tab {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        writing-mode: horizontal-tb;
+        text-align: center;
+        letter-spacing: 0.08em;
+        padding: 12px;
+      }
+      body { padding-bottom: 46px; }
+      #slicer #size-panel,
+      #slicer #slice-preview-bar { bottom: 58px; }
+      #slicer #route-map-wrap,
+      #slicer #slice-legend { bottom: 118px; }
+    }
+    @media (max-width: 720px) {
+      .wrap, .rule-grid { width: min(1080px, calc(100% - 32px)); }
+      .rule-grid { grid-template-columns: 1fr 1fr; }
+      .rule-grid article:nth-child(odd) { border-left: 0; }
+      .rule-grid article:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+      .sheet div, .pair, .dual.is-on, .svc { grid-template-columns: 1fr; }
+      .svc article + article { border-left: 0; border-top: 1px solid var(--line); }
+      .quote-head, .foot-inner { flex-direction: column; align-items: flex-start; }
+      .foot-meta, .foot-links { text-align: left; justify-content: flex-start; }
+      .uses b { display: block; min-width: 0; }
+      .dims { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  #slicer .hidden{ display: none !important; }
+#slicer button, #slicer input, #slicer select{ font-family: inherit; }
+#slicer #canvas-container{
+  position: relative;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: #020617;
+  color-scheme: dark;
+}
+#slicer #canvas-container canvas{ display: block; }
+#slicer .resizer{
+  width: 6px;
+  cursor: col-resize;
+  background: #1e293b;
+  border-left: 1px solid #0f172a;
+  flex-shrink: 0;
+  z-index: 40;
+}
+#slicer .resizer:hover, #slicer .resizer.resizing{ background: var(--seal); }
+
+#slicer .hud{
+  position: absolute;
+  z-index: 10;
+  background: var(--hud);
+  border: 1px solid var(--hud-line);
+  color: var(--hud-text);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+#slicer #bed-warning,
+#slicer #overhang-warning{
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: normal;
+  max-width: calc(100% - 32px);
+  text-align: center;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--danger);
+}
+#slicer #overhang-warning{ color: #fde68a; }
+#slicer .brand-plate{
+  top: 14px;
+  left: 14px;
+  display: flex;
+  align-items: stretch;
+  min-height: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+#slicer .brand-plate .brand-mark,
+#slicer .brand-plate .brand-copy{ display: none; }
+#slicer .brand-mark{
+  width: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--seal);
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 16px;
+}
+#slicer .brand-copy{
+  padding: 6px 12px 7px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+}
+#slicer .brand-copy strong{
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+#slicer .brand-copy span{ font-size: 11px; color: var(--hud-dim); }
+#slicer .hud-note{ position: relative; display: flex; }
+#slicer .hud-note summary{
+  list-style: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  display: grid;
+  place-items: center;
+  color: var(--hud-dim);
+  font-size: 12px;
+  background: var(--hud);
+  border: 1px solid var(--hud-line);
+}
+#slicer .hud-note summary::-webkit-details-marker{ display: none; }
+#slicer .hud-note summary:hover, #slicer .hud-note[open] summary{ color: var(--hud-text); }
+#slicer .hud-note .note-pop{
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 268px;
+  padding: 12px 14px;
+  background: #0f172a;
+  border: 1px solid var(--hud-line);
+  color: var(--hud-dim);
+  font-size: 12px;
+  line-height: 1.7;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+#slicer .hud-note .note-pop b{
+  display: block;
+  margin-bottom: 4px;
+  color: var(--hud-text);
+  font-weight: 500;
+}
+
+#slicer #transform-toolbar{
+  top: 14px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+}
+#slicer .dock-btn{
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+}
+#slicer .dock-btn:hover{ background: #1e293b; color: #e2e8f0; }
+#slicer .dock-btn.on{ background: var(--seal); color: var(--on-accent); }
+#slicer .dock-btn svg{ width: 16px; height: 16px; }
+#slicer .dock-sep{ height: 1px; margin: 3px 6px; background: var(--hud-line); }
+#slicer .dock-btn .tip{
+  pointer-events: none;
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 8px;
+  background: #0f172a;
+  border: 1px solid var(--hud-line);
+  color: var(--hud-text);
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+}
+#slicer .dock-btn:hover .tip{ opacity: 1; }
+
+#slicer #size-panel{
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  max-width: calc(100% - 280px);
+  padding: 7px 10px;
+}
+#slicer #size-panel .k{ color: var(--hud-dim); font-size: 12px; }
+#slicer .dims{
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+#slicer .dims i{ font-style: normal; color: var(--hud-dim); font-size: 10px; }
+#slicer .ax-x{ color: #e7a39a; }
+#slicer .ax-y{ color: #c5d4b4; }
+#slicer .ax-z{ color: #e4cb96; }
+#slicer #build-volume-label{
+  color: var(--hud-dim);
+  font-size: 11px;
+  padding-left: 10px;
+  border-left: 1px solid var(--hud-line);
+}
+#slicer #unit-selector{
+  background: #0f172a;
+  color: var(--hud-text);
+  border: 1px solid var(--hud-line);
+  padding: 2px 4px;
+  font-size: 12px;
+}
+#slicer #slice-preview-bar{
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  max-width: 220px;
+  padding: 8px 10px;
+}
+#slicer #slice-preview-bar .k{ font-size: 12px; }
+#slicer #slice-slider{ width: 148px; accent-color: var(--seal); cursor: pointer; }
+#slicer #slice-height-val{
+  min-width: 58px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--hud-dim);
+}
+#slicer #slice-legend{
+  right: 14px;
+  bottom: 78px;
+  display: flex;
+  gap: 12px;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: var(--hud-dim);
+}
+#slicer .swatch{
+  display: inline-block;
+  width: 12px;
+  height: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+#slicer #route-map-wrap{ left: 14px; bottom: 78px; width: 228px; padding: 8px 8px 7px; }
+#slicer .map-head{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+#slicer #route-map-label{
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  color: var(--hud-dim);
+  font-size: 10px;
+  letter-spacing: 0;
+}
+#slicer #route-map{
+  width: 100%;
+  height: 148px;
+  display: block;
+  background: #020617;
+  border: 1px solid #1e293b;
+}
+#slicer .map-key{ display: flex; gap: 8px; margin-top: 6px; font-size: 10px; }
+#slicer .map-key span:nth-child(1){ color: #4ade80; }
+#slicer .map-key span:nth-child(2){ color: #bef264; }
+#slicer .map-key span:nth-child(3){ color: #fbbf24; }
+#slicer .map-key span:nth-child(4){ color: #7dd3fc; }
+
+#slicer #side-panel{
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  background: var(--viewport);
+  color: var(--ink);
+  color-scheme: dark;
+  z-index: 2;
+}
+#slicer .panel-head{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 16px 18px 13px;
+  border-bottom: 1px solid var(--line);
+}
+#slicer .panel-head .panel-title{
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+#slicer .panel-head p{
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+#slicer .panel-scroll{
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 0 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #64748b transparent;
+}
+#slicer .panel-scroll::-webkit-scrollbar{ width: 8px; }
+#slicer .panel-scroll::-webkit-scrollbar-thumb{ background: #64748b; }
+#slicer .block{ padding: 10px 18px 2px; }
+#slicer .block + .block{ margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--line); }
+#slicer .block-k{
+  margin-bottom: 8px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+#slicer #stl-dropzone{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  cursor: pointer;
+}
+#slicer #stl-dropzone:hover{ border-color: #475569; }
+#slicer #stl-dropzone.drop-active{ border-color: var(--seal); background: #082f49; }
+#slicer .file-mark{
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+#slicer .file-copy{ min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#slicer .file-copy b{ font-weight: 500; font-size: 13px; }
+#slicer #file-name{
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#slicer .rot-row{ display: flex; gap: 8px; }
+#slicer .field{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+  height: 32px;
+  padding: 0 8px;
+  background: var(--field);
+  border: 1px solid var(--line);
+}
+#slicer .field:focus-within{ border-color: var(--seal); }
+#slicer .axis{
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+}
+#slicer .ax-ink-x{ color: #fda4af; }
+#slicer .ax-ink-y{ color: #86efac; }
+#slicer .ax-ink-z{ color: #fde68a; }
+#slicer .deg{ color: var(--faint); font-size: 12px; }
+#slicer #side-panel input, #slicer #side-panel select{ user-select: text; }
+#slicer #side-panel .field input[type="number"]{
+  width: auto;
+  min-width: 0;
+  flex: 1;
+  height: 28px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#slicer #side-panel .field input[type="number"]:focus{ outline: none; }
+#slicer #material-select, #slicer #nozzle-select, #slicer #layer-height-select{
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 13px;
+}
+#slicer #material-select:focus, #slicer #nozzle-select:focus, #slicer #layer-height-select:focus{
+  outline: none;
+  border-color: var(--ink);
+}
+#slicer .pair{ display: flex; gap: 8px; }
+#slicer .pair label{
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#slicer .pair label span, #slicer .slider-top span, #slicer .switch-row span{ font-size: 12px; color: var(--muted); }
+#slicer .slider-row{ margin-top: 12px; }
+#slicer .slider-top{ display: flex; justify-content: space-between; margin-bottom: 6px; }
+#slicer #infill-val{
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--ink);
+}
+#slicer #infill-slider{ width: 100%; accent-color: var(--seal); cursor: pointer; }
+#slicer .switch-row{
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+#slicer .switch-row input{ width: 15px; height: 15px; accent-color: var(--seal); }
+
+#slicer .readout{
+  flex-shrink: 0;
+  border-top: 1px solid var(--line);
+  background: #0b1224;
+  padding: 12px 18px 14px;
+}
+#slicer .sell-k{ font-size: 11px; letter-spacing: 0.08em; color: var(--muted); }
+#slicer #stat-sell,
+#slicer #stat-price{
+  margin-top: 2px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--seal);
+}
+#slicer .note{ margin-top: 3px; font-size: 11px; line-height: 1.45; color: var(--faint); }
+#slicer .metrics{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+#slicer .metrics .k{ font-size: 11px; color: var(--muted); }
+#slicer .metrics .v{
+  margin-top: 2px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+  color: var(--ink);
+}
+#slicer #stat-support-weight{ margin-top: 1px; font-size: 11px; color: var(--faint); }
+#slicer #stat-cost-note{ margin-top: 8px; }
+#slicer .quote-actions{ display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+#slicer .mult{ display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+#slicer #quote-multiplier{
+  width: 68px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--ink);
+  text-align: right;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+}
+#slicer #quote-multiplier:focus{ outline: none; border-color: var(--ink); }
+#slicer #open-quote-btn{
+  margin-left: auto;
+  height: 34px;
+  padding: 0 16px;
+  border: 0;
+  background: var(--seal);
+  color: var(--on-accent);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+#slicer #open-quote-btn:hover{ background: var(--seal-deep); }
+
+#slicer #slice-loading{
+  position: fixed;
+  inset: 0;
+      z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.62);
+}
+#slicer .load-card{
+  min-width: 188px;
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+#slicer .load-bar{ position: relative; height: 2px; overflow: hidden; background: #1e293b; }
+#slicer .load-bar::after{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: var(--seal);
+  animation: load 0.9s ease-in-out infinite;
+}
+@keyframes load { to { left: 100%; } }
+
+
+    #slicer-section .wrap { padding-bottom: 64px; }
+    .slicer-stage {
+      width: 100%;
+      margin: 0;
+      height: min(680px, calc(100vh - 96px));
+      min-height: 480px;
+    }
+    #slicer {
+      --hud: rgba(2, 6, 23, 0.94);
+      --danger: #fca5a5;
+      height: min(680px, calc(100vh - 96px));
+      min-height: 480px;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      background: #020617;
+      color: #e2e8f0;
+      font-size: 13px;
+      user-select: none;
+      border: 1px solid #155e75;
+    }
+    #slicer h1 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+    #slicer button, #slicer input, #slicer select { font-family: inherit; }
+    #slicer input, #slicer select {
+      width: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 13px;
+      box-shadow: none;
+    }
+    #slicer .dims {
+      padding: 0;
+      border: 0;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    #slicer .note {
+      margin: 8px 0 0;
+      padding: 0;
+      background: transparent;
+      color: var(--faint);
+      font-size: 11px;
+      line-height: 1.45;
+      text-align: left;
+    }
+    #slicer .metrics { grid-template-columns: 1fr 1fr; }
+    #slicer #canvas-container { height: auto; min-height: 0; }
+    @media (max-width: 860px) {
+      .slicer-stage { height: auto; min-height: 0; }
+      #slicer { flex-direction: column; height: auto; }
+      #slicer #canvas-container { height: 420px; flex: none; }
+      #slicer #size-panel { left: 8px; right: 8px; bottom: 148px; max-width: none; }
+      #slicer #slice-preview-bar { left: 8px; right: 8px; bottom: 52px; max-width: none; }
+      #slicer #slice-legend { right: 8px; bottom: 230px; }
+      #slicer #panel-resizer { display: none; }
+      #slicer #side-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: auto;
+      }
+      #slicer .panel-scroll { overflow: visible; flex: none; }
+      #slicer #route-map-wrap { display: none; }
+    }
+
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
+<body>
+  <a class="skip" href="#main">跳到內容</a>
 
-  <!-- 頂部導航 -->
-  <header class="fixed top-0 left-0 right-0 w-full bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 z-50">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <!-- 品牌識別 -->
-      <a href="#" class="flex items-center gap-3">
-        <img 
-          src="https://scontent-tpe5-1.xx.fbcdn.net/v/t39.30808-6/739155775_2824595821244489_8680159752524365376_n.jpg?stp=dst-jpg_tt6&cstp=mx468x478&ctp=s468x478&_nc_cat=106&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=pX1KkDrWjUoQ7kNvwF-nYAI&_nc_oc=AdrQ_bdcoBxYViR9CPBCGMqUktGe93AvYlkt_a07LLXYvC6PMBPanZWgYxv-TBD7fgWTcIJN3376qJXmjzlDECeZ&_nc_zt=23&_nc_ht=scontent-tpe5-1.xx&_nc_gid=-cTikc5xngIb4R8WfyfZKw&_nc_ss=7b2a8&oh=00_AQMcEbJqjC6KhCtmmbXtIDx75c7hN-HjEZP9YgnSi3YBCg&oe=6ADE9F30" 
-          alt="富嶽複材科技 Logo" 
-          class="h-12 w-12 object-contain rounded-lg border border-slate-700/60 shadow-sm"
-        >
-        <div>
-          <span class="text-xl font-extrabold tracking-wider text-cyan-400 block leading-none">富嶽複材</span>
-          <span class="text-[10px] text-slate-400 font-mono tracking-widest uppercase">Fugaku Composite Tech</span>
-        </div>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="logo.jpg" alt="富嶽複材">
+        <span class="brand-copy">
+          <strong>富嶽複材</strong>
+          <span>Fugaku Composite</span>
+        </span>
       </a>
-
-      <!-- 導航選單 -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#services" class="hover:text-cyan-400 transition">服務項目</a>
-        <a href="#hardware" class="hover:text-cyan-400 transition">設備規格</a>
-        <a href="#drone-topology" class="hover:text-cyan-400 transition">無人機與進階研發</a>
-        <a href="#quote-calc" class="hover:text-cyan-400 transition">線上試算</a>
-        <a href="#faq" class="hover:text-cyan-400 transition">常見問題</a>
+      <nav id="siteNav" class="site-nav" aria-label="主要">
+        <a href="#services">服務</a>
+        <a href="#slicer-section">切片</a>
       </nav>
-
-      <!-- 聯絡與社群 -->
-      <div class="flex items-center gap-3">
-        <a href="https://www.facebook.com/fugaku.tw" target="_blank" class="p-2 text-slate-400 hover:text-cyan-400 transition text-lg" title="關注 Facebook 粉專">
-          <i class="fa-brands fa-facebook"></i>
-        </a>
-        <a href="#contact" class="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-lg text-sm transition shadow-lg shadow-cyan-500/20">
-          傳檔詢價
-        </a>
+      <div class="head-actions">
+        <a class="btn small" href="#contact">傳檔詢價</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">選單</button>
       </div>
     </div>
   </header>
 
-  <!-- Hero 英雄主視覺 -->
-  <section class="pt-40 pb-20 px-6 max-w-6xl mx-auto text-center relative">
-    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/80 border border-cyan-500/30 text-cyan-400 text-xs font-semibold mb-6">
-      <i class="fa-solid fa-heart text-xs text-rose-400"></i> 1件起印・歡迎個人創客、學生專題與企業小量打樣
-    </div>
-    <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight mb-6">
-      從個人概念打樣到<br class="hidden sm:block">
-      <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-blue-500">
-        工業級複材與無人機輕量化
-      </span>
-    </h1>
-    <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-      富嶽複材提供最親切、專業的 3D 列印代工與工程繪圖服務。<br class="hidden sm:block">
-      無論是手繪草圖逆向建模、汽汽配改裝件、還是高性能碳纖維無人機結構，我們都能為您精準實現。
-    </p>
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl shadow-lg shadow-cyan-500/25 transition">
-        <i class="fa-solid fa-upload mr-2"></i> 直接上傳圖檔詢價
-      </a>
-      <a href="#quote-calc" class="w-full sm:w-auto px-8 py-3.5 bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold rounded-xl border border-slate-700 transition">
-        <i class="fa-solid fa-calculator mr-2"></i> 線上即時估價
-      </a>
-    </div>
-  </section>
-
-  <!-- 服務亮點標籤 -->
-  <section class="py-6 bg-slate-900/40 border-y border-slate-800/80">
-    <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-      <div class="p-3">
-        <i class="fa-solid fa-box text-cyan-400 text-xl mb-1"></i>
-        <div class="text-xs font-bold">1 件即可印</div>
-        <div class="text-[11px] text-slate-400">無最小訂購量限制</div>
-      </div>
-      <div class="p-3">
-        <i class="fa-solid fa-bolt text-cyan-400 text-xl mb-1"></i>
-        <div class="text-xs font-bold">最快 24H 出貨</div>
-        <div class="text-[11px] text-slate-400">多機並行快速排程</div>
-      </div>
-      <div class="p-3">
-        <i class="fa-solid fa-pen-ruler text-cyan-400 text-xl mb-1"></i>
-        <div class="text-xs font-bold">沒 3D 檔也能印</div>
-        <div class="text-[11px] text-slate-400">提供繪圖與逆向服務</div>
-      </div>
-      <div class="p-3">
-        <i class="fa-solid fa-shield-halved text-cyan-400 text-xl mb-1"></i>
-        <div class="text-xs font-bold">保密協定 NDA</div>
-        <div class="text-[11px] text-slate-400">嚴格保護客戶設計專利</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 主力機型硬體規格展示 -->
-  <section id="hardware" class="py-20 bg-slate-950">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-cyan-400 font-mono text-xs tracking-widest uppercase">Production Equipment</span>
-        <h2 class="text-3xl font-bold mt-2">主力設備：工業級 H2S 陣列機隊</h2>
-        <p class="text-slate-400 text-sm mt-3">多機並行作業，兼具大尺寸成型與複合材料高強度輸出，告別單機排隊等待。</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 transition">
-          <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl mb-4">
-            <i class="fa-solid fa-cube"></i>
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">3D 列印 · 碳纖複材 · 拓樸減重</p>
+          <h1>一件起印。<br>碳纖也能受力。</h1>
+          <p class="hero-lead">富嶽複材接個人創客、學生專題和企業小量打樣。沒有 3D 檔，可以從手繪草圖或斷裂舊件建檔；有檔的，三台 H2S 一起排，最快 24 小時出貨。</p>
+          <div class="actions">
+            <a class="btn" href="#contact">上傳圖檔詢價</a>
+            <a class="btn ghost" href="#slicer-section">線上切片</a>
           </div>
-          <h3 class="text-lg font-bold mb-2">340 × 320 × 340 mm</h3>
-          <p class="text-xs text-cyan-400 font-mono mb-3">大尺寸成型・免切割分件</p>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            無人機機體、大型外殼、汽汽配治具等可一體印製，完整保留材料的連續結構強度。
-          </p>
         </div>
-
-        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 transition">
-          <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl mb-4">
-            <i class="fa-solid fa-temperature-arrow-up"></i>
+        <aside class="plate" aria-label="H2S 機台規格">
+          <div class="plate-top"><span>H2S ARRAY</span><span>× 3</span></div>
+          <div class="dims">
+            <div><i class="ax-x">X</i><b>340</b></div>
+            <div><i class="ax-y">Y</i><b>320</b></div>
+            <div><i class="ax-z">Z</i><b>340</b></div>
+            <span class="unit">mm</span>
           </div>
-          <h3 class="text-lg font-bold mb-2">65°C 恆溫腔體 / 350°C 噴嘴</h3>
-          <p class="text-xs text-cyan-400 font-mono mb-3">高階工程材料支援</p>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            支援 PA-CF、PET-CF、PC、ABS 等，層間結合力高，抗溫受力不翹曲。
-          </p>
-        </div>
+          <ul class="plate-spec">
+            <li><span>腔體</span><b>65°C</b></li>
+            <li><span>噴嘴</span><b>350°C</b></li>
+            <li><span>速度</span><b>1000 mm/s</b></li>
+          </ul>
+          <p class="plate-mat">PA-CF · PET-CF · PC · ABS · PLA · PETG · TPU</p>
+        </aside>
+      </div>
+    </section>
 
-        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 transition">
-          <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl mb-4">
-            <i class="fa-solid fa-layer-group"></i>
-          </div>
-          <h3 class="text-lg font-bold mb-2">3 機並行快速排程</h3>
-          <p class="text-xs text-cyan-400 font-mono mb-3">高速 1000mm/s・交期超迅速</p>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            同步輸出大批量或多組備件，大幅縮短整體專案等待時間。
-          </p>
+    <div class="rule-grid">
+      <article>
+        <p class="idx">01</p>
+        <h3>一件起印</h3>
+        <p>沒有最低訂購量。</p>
+      </article>
+      <article>
+        <p class="idx">02</p>
+        <h3>最快 24 小時</h3>
+        <p>三台機器一起排程。</p>
+      </article>
+      <article>
+        <p class="idx">03</p>
+        <h3>沒有圖檔也能做</h3>
+        <p>草圖、舊件，都可以建檔。</p>
+      </article>
+      <article>
+        <p class="idx">04</p>
+        <h3>圖檔保密</h3>
+        <p>需要的話可簽 NDA。</p>
+      </article>
+    </div>
+
+    <section class="band" id="services">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">服務</p>
+          <h2>打樣，或從實物把檔案做出來</h2>
+          <p class="lede">一件展示模型，或要受力的功能件，都從同一條產線出去。</p>
+        </header>
+        <div class="svc">
+          <article>
+            <p class="num">01</p>
+            <h3>3D 列印代工</h3>
+            <p>概念模型、外觀件、改裝件，到要受力的功能件。線材從 PLA、PETG，到碳纖尼龍 PA-CF、耐溫 PET-CF。</p>
+            <ul class="ticks">
+              <li>個人一件即可下單</li>
+              <li>最大跨距 340 mm，優先一體成型</li>
+              <li>拆支撐與尺寸複檢含在代工裡</li>
+            </ul>
+          </article>
+          <article class="ink">
+            <p class="num">02</p>
+            <h3>繪圖、逆向、修模</h3>
+            <p>手上只有壞掉的零件，或一張手繪圖，也可以先建檔再印。破面、公差、組裝間隙一併處理。</p>
+            <ul class="ticks">
+              <li>斷裂舊件測量，復原成 3D 檔</li>
+              <li>草圖或構想轉成可列印檔案</li>
+              <li>依受力方向調整結構與組裝公差</li>
+            </ul>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 核心服務項目 -->
-  <section id="services" class="py-20 max-w-6xl mx-auto px-6 border-t border-slate-800/80">
-    <div class="text-center max-w-2xl mx-auto mb-16">
-      <span class="text-cyan-400 font-mono text-xs tracking-widest uppercase">Services</span>
-      <h2 class="text-3xl font-bold mt-2">我們的專精服務</h2>
-      <p class="text-slate-400 text-sm mt-3">無論是個人的靈感驗證，還是工業級的嚴苛測試，我們提供完整的解決方案。</p>
-    </div>
+    <section class="band" id="slicer-section">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">切片</p>
+          <h2>上傳模型，先看每一層</h2>
+          <p class="lede">支援 STL 與 3MF。可以旋轉、貼齊底板、調噴嘴、層高、填充和樹狀支撐。預估價格是材料加機時之後的兩倍，未稅。</p>
+        </header>
+      <div class="slicer-stage" id="slicer">
+  <div id="canvas-container">
+    <div id="bed-warning" class="hud hidden"></div>
+    <div id="overhang-warning" class="hud hidden"></div>
 
-    <div class="grid md:grid-cols-2 gap-8">
-      <div class="p-8 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold">01</div>
-          <h3 class="text-xl font-bold">3D 列印代工打樣</h3>
-        </div>
-        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-          從概念模型、外觀展示到高強度功能件。支援碳纖維尼龍（PA-CF）、耐高溫 PET-CF、高韌性 PLA / PETG / ABS 等多種線材。
-        </p>
-        <div class="space-y-2 border-t border-slate-800/80 pt-4 text-xs text-slate-300">
-          <div class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> 個人 1 件起即可列印代工</div>
-          <div class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> 大型一體成型（最大 340mm 跨距）</div>
-          <div class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> 免費人工拆支撐與尺寸複檢</div>
-        </div>
+    <div class="hud brand-plate">
+      <div class="brand-mark">富</div>
+      <div class="brand-copy">
+        <strong>切片預覽</strong>
+        <span>富嶽複材</span>
       </div>
+      <details class="hud-note">
+        <summary>計算方式</summary>
+        <div class="note-pop">
+          <b>重量、工時和價格怎麼來</b>
+          依每一層的外牆、內牆、填充和支撐走線估算。傾斜小於 30° 的懸空會另外提示。預估工時按切片結果的兩倍計算。預估價格＝（每克單價 × 含支撐重量 ＋ 機時單價 × 這個工時）× 2。
+        </div>
+      </details>
+    </div>
 
-      <div class="p-8 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 rounded-lg bg-teal-500/10 text-teal-400 flex items-center justify-center font-bold">02</div>
-          <h3 class="text-xl font-bold">3D 繪圖・逆向建模與修模</h3>
-        </div>
-        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-          手邊只有損壞的實體零件、或者只有手繪草圖？我們提供專業的 3D 繪圖、破面修復與公差微調服務。
-        </p>
-        <div class="space-y-2 border-t border-slate-800/80 pt-4 text-xs text-slate-300">
-          <div class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> 斷裂舊件測量與 3D 復原建模</div>
-          <div class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> 2D 草圖 / 構想概念轉 3D 檔案</div>
-          <div class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> 列印結構優化與組裝公差調整</div>
-        </div>
+    <div id="transform-toolbar" class="hud hidden">
+      <button id="btn-mode-rotate" type="button" class="dock-btn on">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0 1 14.93-4M20 12a8 8 0 0 1-14.93 4" /><polyline points="20 4 20 8 16 8" stroke-linecap="round" stroke-linejoin="round" /><polyline points="4 20 4 16 8 16" stroke-linecap="round" stroke-linejoin="round" /><polygon points="12,10 14,12 12,14 10,12" fill="currentColor" stroke="none" /></svg>
+        <span class="tip">旋轉 (E)</span>
+      </button>
+      <button id="btn-mode-none" type="button" class="dock-btn">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-dasharray="3 3" d="M3 3h18v18H3z" /></svg>
+        <span class="tip">隱藏控制器 (Q)</span>
+      </button>
+      <div class="dock-sep"></div>
+      <button id="btn-drop-bed" type="button" class="dock-btn">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v13m0 0l-4-4m4 4l4-4M4 21h16" /></svg>
+        <span class="tip">貼齊底板</span>
+      </button>
+    </div>
+
+    <div id="size-panel" class="hud">
+      <span class="k">尺寸</span>
+      <div class="dims">
+        <span id="dim-x" class="ax-x">0.00</span>
+        <i>×</i>
+        <span id="dim-y" class="ax-y">0.00</span>
+        <i>×</i>
+        <span id="dim-z" class="ax-z">0.00</span>
+      </div>
+      <span id="build-volume-label">成型 34×32×34 cm</span>
+      <select id="unit-selector">
+        <option value="mm">mm</option>
+        <option value="cm" selected>cm</option>
+        <option value="m">m</option>
+      </select>
+    </div>
+
+    <div id="slice-preview-bar" class="hud hidden">
+      <span class="k">層</span>
+      <input id="slice-slider" type="range" min="1" max="100" value="100" aria-label="預覽層數">
+      <span id="slice-height-val">全部層</span>
+    </div>
+    <div id="slice-legend" class="hud hidden">
+      <span><i class="swatch" style="background:#4ade80"></i>外牆</span>
+      <span><i class="swatch" style="background:#fbbf24"></i>填充</span>
+      <span><i class="swatch" style="background:#38bdf8"></i>支撐</span>
+    </div>
+    <div id="route-map-wrap" class="hud hidden">
+      <div class="map-head">
+        <span>本層路線</span>
+        <span id="route-map-label"></span>
+      </div>
+      <canvas id="route-map" width="208" height="148"></canvas>
+      <div class="map-key">
+        <span>外牆</span>
+        <span>內牆</span>
+        <span>填充</span>
+        <span>支撐</span>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- 前瞻研發：無人機拓樸 -->
-  <section id="drone-topology" class="py-16 bg-slate-900/30 border-t border-slate-800/80">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="rounded-3xl p-8 md:p-12 bg-gradient-to-br from-slate-900 via-slate-900/90 to-cyan-950/40 border border-cyan-500/30 shadow-2xl">
-        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
-          <div class="max-w-2xl">
-            <div class="inline-block px-3 py-1 bg-cyan-950 border border-cyan-500/40 text-cyan-400 text-xs font-semibold rounded-full mb-4">
-              Advanced Engineering
+  <div id="panel-resizer" class="resizer"></div>
+
+  <aside id="side-panel" style="width: 380px; min-width: 300px; max-width: 560px;">
+    <header class="panel-head">
+      <p class="panel-title">列印配置</p>
+      <p>線材 · 製程</p>
+    </header>
+
+    <div class="panel-scroll">
+      <div id="tab-content-config">
+        <section class="block">
+          <div class="block-k">模型</div>
+          <label id="stl-dropzone" for="stl-upload">
+            <span class="file-mark">3D</span>
+            <span class="file-copy">
+              <b>拖放或點選模型</b>
+              <span id="file-name">尚未載入</span>
+            </span>
+          </label>
+          <input id="stl-upload" type="file" accept=".stl,.3mf" class="hidden" />
+        </section>
+
+        <section class="block">
+          <div class="block-k">旋轉</div>
+          <div class="rot-row">
+            <div class="field">
+              <span class="axis ax-ink-x">X</span>
+              <input id="rot-x" type="number" step="5" value="0" aria-label="X 軸旋轉角度">
+              <span class="deg">°</span>
             </div>
-            <h2 class="text-3xl font-extrabold mb-4 leading-snug">
-              無人機結構輕量化與拓樸優化
-            </h2>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
-              飛行器對「推重比」有著極致要求。富嶽複材結合<b>拓樸最佳化（Topology Optimization）</b>演算法與碳纖複材 3D 列印：去除無應力冗餘材料，模擬仿生結構，在維持剛性下實現 <span class="text-cyan-400 font-bold">25%–40% 減重</span>。
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
-                <div class="text-cyan-400 font-bold text-sm mb-1">機臂與機艙</div>
-                <div class="text-xs text-slate-400">仿生減重，有效提升空中滯空續航。</div>
-              </div>
-              <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
-                <div class="text-cyan-400 font-bold text-sm mb-1">感測器掛架</div>
-                <div class="text-xs text-slate-400">吸收微振動，保護鏡頭與雷達裝備。</div>
-              </div>
-              <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
-                <div class="text-cyan-400 font-bold text-sm mb-1">碳纖複材一體成型</div>
-                <div class="text-xs text-slate-400">大幅增強抗震與防撞擊耐受度。</div>
-              </div>
+            <div class="field">
+              <span class="axis ax-ink-y">Y</span>
+              <input id="rot-y" type="number" step="5" value="0" aria-label="Y 軸旋轉角度">
+              <span class="deg">°</span>
+            </div>
+            <div class="field">
+              <span class="axis ax-ink-z">Z</span>
+              <input id="rot-z" type="number" step="5" value="0" aria-label="Z 軸旋轉角度">
+              <span class="deg">°</span>
             </div>
           </div>
-          <div class="w-full lg:w-72 p-6 rounded-2xl bg-slate-950/90 border border-slate-700/80 text-center">
-            <i class="fa-solid fa-jet-fighter-up text-4xl text-cyan-400 mb-3"></i>
-            <div class="text-base font-bold">專案與團隊合作</div>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-              若您正在研發無人機、競速飛機或自動化載具，歡迎與我們交流測試與減重驗證！
-            </p>
-            <a href="https://line.me/ti/p/seDIGFxufP" target="_blank" class="mt-4 inline-block w-full py-2 bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-cyan-500/30 rounded-lg text-xs font-semibold transition">
-              洽談合作細節
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        </section>
 
-  <!-- 3D列印代工精準線上估價系統 -->
-  <section id="quote-calc" class="py-20 max-w-5xl mx-auto px-6">
-    <div class="p-8 sm:p-10 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 border-b border-slate-800 pb-6">
-        <div>
-          <h2 class="text-2xl font-bold text-slate-100">3D 列印線上估價系統</h2>
-          <p class="text-xs text-slate-400 mt-1">選擇線材材質、輸入切片重量與預估工時，即時試算專案費用。</p>
-        </div>
-        <button id="toggleModeBtn" onclick="toggleDualMode()" class="px-4 py-2 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 rounded-lg text-xs font-bold transition flex items-center gap-2">
-          <i class="fa-solid fa-layer-group"></i> <span id="toggleBtnText">切換為雙材料模式</span>
-        </button>
-      </div>
-
-      <!-- 輸入欄位區塊 -->
-      <div class="space-y-6 mb-8">
-        <!-- 主線材與重量 -->
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label for="material" class="block text-xs font-semibold text-slate-300 mb-1.5">線材種類 (主)</label>
-            <select id="material" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-500 focus:outline-none"></select>
-          </div>
-          <div>
-            <label for="weight" class="block text-xs font-semibold text-slate-300 mb-1.5">主要材料估計重量 (克 / g)</label>
-            <input type="number" id="weight" min="0" value="50" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-500 focus:outline-none">
-          </div>
-        </div>
-
-        <!-- 副線材區塊 (預設隱藏) -->
-        <div id="secondMaterialSection" class="hidden p-4 rounded-xl bg-slate-950/80 border border-cyan-500/30 grid sm:grid-cols-2 gap-4">
-          <div>
-            <label for="material2" class="block text-xs font-semibold text-cyan-400 mb-1.5">線材種類 (副 / 支援材)</label>
-            <select id="material2" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-500 focus:outline-none"></select>
-          </div>
-          <div>
-            <label for="weight2" class="block text-xs font-semibold text-cyan-400 mb-1.5">副線材重量 (克 / g)</label>
-            <input type="number" id="weight2" min="0" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-500 focus:outline-none">
-          </div>
-        </div>
-
-        <!-- 工時與倍率 -->
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label for="hours" class="block text-xs font-semibold text-slate-300 mb-1.5">預估總列印時間 (小時 / hr)</label>
-            <input type="number" id="hours" min="0.5" step="0.5" value="2.5" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-500 focus:outline-none">
-          </div>
-          <div>
-            <label for="multiplier" class="block text-xs font-semibold text-slate-300 mb-1.5">專案難易度／緊急倍率</label>
-            <input type="number" id="multiplier" min="1" step="0.1" value="1.0" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-500 focus:outline-none" placeholder="標準件為 1.0">
-          </div>
-        </div>
-      </div>
-
-      <!-- 試算總價顯示區 -->
-      <div class="p-6 rounded-xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
-        <div>
-          <div class="text-xs text-slate-400">專案預估總費用（未稅）</div>
-          <div class="text-[11px] text-slate-500 mt-1">※ 實際費用仍依工程師載入切片軟體後之實測重量與機器時間為準。</div>
-        </div>
-        <div class="text-right">
-          <div class="text-3xl font-extrabold text-cyan-400" id="result">NT$ 0</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 常見問題 FAQ -->
-  <section id="faq" class="py-16 max-w-4xl mx-auto px-6 border-t border-slate-800/80">
-    <div class="text-center mb-12">
-      <h2 class="text-2xl font-bold">常見問題 FAQ</h2>
-      <p class="text-xs text-slate-400 mt-1">第一次委託 3D 列印嗎？這裡解答您的疑惑</p>
-    </div>
-    <div class="space-y-4">
-      <div class="p-5 rounded-xl bg-slate-900/40 border border-slate-800">
-        <h3 class="text-sm font-bold text-cyan-400 mb-2"><i class="fa-solid fa-circle-question mr-2"></i>只有一個小零件也能印嗎？有低消嗎？</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">完全可以！我們非常歡迎個人創客、學生或試做樣品，單件即可下單發印。</p>
-      </div>
-      <div class="p-5 rounded-xl bg-slate-900/40 border border-slate-800">
-        <h3 class="text-sm font-bold text-cyan-400 mb-2"><i class="fa-solid fa-circle-question mr-2"></i>我沒有 3D 圖檔，只有損壞的實物或手繪圖可以嗎？</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">沒問題！我們的工程師提供 3D 繪圖與逆向建模服務。您可以將實物寄給我們，或拍照提供尺寸，我們協助您建檔後再行列印。</p>
-      </div>
-      <div class="p-5 rounded-xl bg-slate-900/40 border border-slate-800">
-        <h3 class="text-sm font-bold text-cyan-400 mb-2"><i class="fa-solid fa-circle-question mr-2"></i>上傳的圖檔會不會洩漏我的設計專利？</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">請您放心，富嶽複材嚴格遵守智慧財產權規範，所有專案圖檔僅作為評估與列印使用，絕不對外發布。若需要亦可簽署 NDA 保密協定。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 傳檔與聯絡表單 (Google Apps Script / Webhook 專用整合) -->
-  <section id="contact" class="py-20 bg-slate-900/40 border-t border-slate-800">
-    <div class="max-w-2xl mx-auto px-6">
-      <div class="text-center mb-10">
-        <h2 class="text-3xl font-bold">上傳檔案／專案詢價</h2>
-        <p class="text-slate-400 text-sm mt-2">填寫表單並選擇檔案，系統將自動儲存至富嶽雲端並發送 Email 通知我們！</p>
-      </div>
-
-      <form id="gasForm" class="space-y-4">
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">聯絡人 / 公司寶號 <span class="text-cyan-400">*</span></label>
-            <input type="text" id="custName" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-cyan-500" placeholder="例如：張先生 / 無人機團隊">
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">聯絡 Email / 手機 <span class="text-cyan-400">*</span></label>
-            <input type="text" id="custContact" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-cyan-500" placeholder="0912345678 或 Email">
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">服務需求類型</label>
-          <select id="serviceType" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
-            <option>3D 列印代工打樣（已有 3D 圖檔）</option>
-            <option>碳纖複材高強度件（無人機、抗衝擊結構）</option>
-            <option>3D 繪圖建模 / 斷裂舊件逆向工程</option>
-            <option>無人機拓樸優化與結構減重合作</option>
+        <section class="block">
+          <div class="block-k">線材</div>
+          <select id="material-select">
+            <optgroup label="基礎與工程熱塑性線材">
+              <option value="PETG" selected>PETG · 密度 1.23</option>
+              <option value="PLA">PLA · 密度 1.24</option>
+              <option value="ABS">ABS · 密度 1.08</option>
+              <option value="ASA">ASA · 密度 1.15</option>
+              <option value="TPU">TPU · 密度 1.26</option>
+              <option value="HIPS">HIPS · 密度 1.05</option>
+              <option value="PC">PC · 密度 1.19</option>
+            </optgroup>
+            <optgroup label="碳纖維補強">
+              <option value="PLA-CF">PLA-CF · 密度 1.27</option>
+              <option value="PETG-CF">PETG-CF · 密度 1.25</option>
+              <option value="ABS-CF">ABS-CF · 密度 1.06</option>
+              <option value="ASA-CF">ASA-CF · 密度 1.20</option>
+              <option value="PC-CF">PC-CF · 密度 1.16</option>
+            </optgroup>
+            <optgroup label="玻璃纖維補強">
+              <option value="ABS-GF">ABS-GF · 密度 1.08</option>
+            </optgroup>
           </select>
-        </div>
+        </section>
 
-        <!-- 實體檔案選擇器 -->
-        <div class="p-4 rounded-xl bg-slate-950 border border-dashed border-slate-700 hover:border-cyan-500 transition">
-          <label class="block text-xs font-medium text-slate-300 mb-1"><i class="fa-solid fa-paperclip mr-1 text-cyan-400"></i> 上傳 3D 圖檔 / 參考照片</label>
-          <input type="file" id="fileInput" accept=".stl,.step,.stp,.3mf,.obj,.zip,.rar,.jpg,.png" class="w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-cyan-400 hover:file:bg-slate-700 cursor-pointer">
-          <span class="text-[11px] text-slate-500 mt-2 block">支援 STEP, STL, 3MF, OBJ, ZIP, RAR，上限 25MB。</span>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">或貼上雲端連結 (Google Drive / Dropbox)</label>
-          <input type="url" id="cloudLink" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-cyan-500" placeholder="https://drive.google.com/...">
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">專案備註 / 需求說明</label>
-          <textarea id="notes" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-cyan-500" placeholder="請備註：數量、指定材料、受力方向、預期交期或希望填充率..."></textarea>
-        </div>
-
-        <button type="submit" id="submitBtn" class="w-full py-3.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-lg transition shadow-lg shadow-cyan-500/25 mt-4 flex items-center justify-center gap-2">
-          <i class="fa-solid fa-paper-plane"></i> 送出評估需求
-        </button>
-
-        <!-- 狀態訊息回饋 -->
-        <div id="statusMsg" class="hidden p-4 rounded-lg text-xs text-center font-semibold"></div>
-      </form>
+        <section class="block">
+          <div class="block-k">製程</div>
+          <div class="pair">
+            <label>
+              <span>噴嘴</span>
+              <select id="nozzle-select">
+                <option value="0.4" selected>0.4 mm</option>
+                <option value="0.2">0.2 mm</option>
+              </select>
+            </label>
+            <label>
+              <span>層高</span>
+              <select id="layer-height-select">
+                <option value="0.08">0.08 mm</option>
+                <option value="0.16">0.16 mm</option>
+                <option value="0.20" selected>0.20 mm</option>
+                <option value="0.24">0.24 mm</option>
+              </select>
+            </label>
+          </div>
+          <div class="slider-row">
+            <div class="slider-top">
+              <span>填充密度</span>
+              <span id="infill-val">15%</span>
+            </div>
+            <input id="infill-slider" type="range" min="0" max="100" step="5" value="15" aria-label="填充密度">
+          </div>
+          <label class="switch-row">
+            <span>樹狀支撐</span>
+            <input id="tree-support-toggle" type="checkbox">
+          </label>
+        </section>
+      </div>
     </div>
-  </section>
 
-  <!-- 右下角浮動 LINE 按鈕 -->
-  <a href="https://line.me/ti/p/seDIGFxufP" target="_blank" class="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 bg-emerald-500 hover:bg-emerald-400 text-white font-bold rounded-full shadow-xl transition-all hover:scale-105">
-    <i class="fa-brands fa-line text-xl"></i>
-    <span class="text-xs">LINE 專人對話</span>
-  </a>
-
-  <!-- 頁尾 -->
-  <footer class="py-12 border-t border-slate-900 bg-slate-950 text-slate-500 text-xs">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <img 
-          src="https://scontent-tpe5-1.xx.fbcdn.net/v/t39.30808-6/739155775_2824595821244489_8680159752524365376_n.jpg?stp=dst-jpg_tt6&cstp=mx468x478&ctp=s468x478&_nc_cat=106&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=pX1KkDrWjUoQ7kNvwF-nYAI&_nc_oc=AdrQ_bdcoBxYViR9CPBCGMqUktGe93AvYlkt_a07LLXYvC6PMBPanZWgYxv-TBD7fgWTcIJN3376qJXmjzlDECeZ&_nc_zt=23&_nc_ht=scontent-tpe5-1.xx&_nc_gid=-cTikc5xngIb4R8WfyfZKw&_nc_ss=7b2a8&oh=00_AQMcEbJqjC6KhCtmmbXtIDx75c7hN-HjEZP9YgnSi3YBCg&oe=6ADE9F30" 
-          alt="Logo" 
-          class="h-8 w-8 object-contain rounded"
-        >
+    <section class="readout">
+      <div class="sell-k">預估價格 · 倍率 ×2</div>
+      <div id="stat-price">--</div>
+      <div class="metrics">
         <div>
-          <div class="font-bold text-slate-300">富嶽複材科技有限公司</div>
-          <div>Fugaku Composite Technology Co., Ltd.</div>
+          <div class="k">零件淨重</div>
+          <div id="stat-weight" class="v">--</div>
+          <div id="stat-support-weight">支撐 0 g</div>
+        </div>
+        <div>
+          <div class="k">預估工時</div>
+          <div id="stat-hours" class="v">--</div>
         </div>
       </div>
-      <div class="text-center sm:text-right">
-          <div class="flex items-center justify-center sm:justify-end gap-4 mt-2">
-          <a href="https://www.facebook.com/fugaku.tw" target="_blank" class="hover:text-cyan-400 transition"><i class="fa-brands fa-facebook"></i> Facebook</a>
-          <a href="https://line.me/ti/p/seDIGFxufP" target="_blank" class="hover:text-emerald-400 transition"><i class="fa-brands fa-line"></i> LINE 諮詢</a>
+      <p class="note" id="slice-sync-note">工時已抓兩倍。未稅試算，價格已乘 ×2。正式報價請傳檔。</p>
+    </section>
+  </aside>
+
+  <div id="slice-loading" class="hidden" aria-busy="false">
+    <div class="load-card">
+      <div class="load-bar"></div>
+      <div>正在切片</div>
+    </div>
+  </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="band" id="contact">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div>
+            <p class="kicker">傳檔</p>
+            <h2>把圖或零件描述送來</h2>
+            <p class="lede">表單會存進富嶽的雲端，並寄信通知我們。</p>
+            <ol class="steps">
+              <li><span>01</span><div>上傳圖檔，或寫下實物尺寸、數量、材料。</div></li>
+              <li><span>02</span><div>24 小時內回覆材料建議、交期和報價。</div></li>
+              <li><span>03</span><div>確認後排入 H2S。</div></li>
+            </ol>
+            <p class="company-links">
+              富嶽複材科技有限公司<br>
+              統一編號 60362348<br>
+              <a href="https://www.facebook.com/fugaku.tw" target="_blank" rel="noopener">Facebook</a>
+              ·
+              <a href="https://line.me/ti/p/seDIGFxufP" target="_blank" rel="noopener">LINE</a>
+            </p>
+          </div>
+
+          <form id="gasForm" class="fields">
+            <div class="pair">
+              <label class="field">
+                <span>聯絡人 / 公司 <span class="req">*</span></span>
+                <input type="text" id="custName" name="name" required autocomplete="name" placeholder="張先生 / 無人機團隊">
+              </label>
+              <label class="field">
+                <span>Email 或手機 <span class="req">*</span></span>
+                <input type="text" id="custContact" name="contact" required autocomplete="email" placeholder="0912345678 或 Email">
+              </label>
+            </div>
+
+            <label class="field">
+              <span>需要哪一種</span>
+              <select id="serviceType" name="serviceType">
+                <option>3D 列印代工打樣（已有 3D 圖檔）</option>
+                <option>碳纖複材高強度件（無人機、抗衝擊結構）</option>
+                <option>3D 繪圖建模 / 斷裂舊件逆向工程</option>
+                <option>無人機拓樸優化與結構減重合作</option>
+              </select>
+            </label>
+
+            <label class="drop">
+              <input type="file" id="fileInput" accept=".stl,.step,.stp,.3mf,.obj,.zip,.rar,.jpg,.png">
+              <span class="drop-title">上傳 3D 圖檔或參考照片</span>
+              <strong id="fileChosen">尚未選擇檔案</strong>
+              <span class="hint">STEP、STL、3MF、OBJ、ZIP、RAR、JPG、PNG。單檔上限 15MB，更大請改貼雲端連結。</span>
+            </label>
+
+            <label class="field">
+              <span>或貼雲端連結</span>
+              <input type="url" id="cloudLink" name="cloudLink" placeholder="https://drive.google.com/...">
+            </label>
+
+            <label class="field">
+              <span>備註</span>
+              <textarea id="notes" name="notes" rows="4" placeholder="數量、材料、受力方向、希望交期、填充率"></textarea>
+            </label>
+
+            <button type="submit" id="submitBtn" class="btn block">送出評估需求</button>
+            <p id="statusMsg" class="note" hidden></p>
+          </form>
         </div>
-        <p>統一編號：60362348</p>
-        <p class="mt-2">©2026 富嶽複材科技有限公司 版權所有</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div>
+        <strong>富嶽複材科技有限公司</strong>
+        <p>Fugaku Composite Technology Co., Ltd.</p>
+      </div>
+      <div class="foot-meta">
+        <div class="foot-links">
+          <a href="https://www.facebook.com/fugaku.tw" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://line.me/ti/p/seDIGFxufP" target="_blank" rel="noopener">LINE</a>
+        </div>
+        <p>統一編號 60362348</p>
+        <p>© 2026 富嶽複材科技有限公司</p>
       </div>
     </div>
   </footer>
 
-  <!-- 互動邏輯腳本：精準估價工具與 Google Apps Script 串接 -->
+  <a class="line-tab" href="https://line.me/ti/p/seDIGFxufP" target="_blank" rel="noopener">LINE 詢問</a>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TransformControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/3MFLoader.js"></script>
   <script>
-  // 1. 線材完整資料庫
-const materials = [
-  { name: 'PETG', price: 1.0, hourlyRate: 30 },
-  { name: 'PLA', price: 1.5, hourlyRate: 30 },
-  { name: 'ABS', price: 2.5, hourlyRate: 40 },
-  { name: 'TPU', price: 3.0, hourlyRate: 30 },
-  { name: 'ASA', price: 3.0, hourlyRate: 40 },
-  { name: 'PC', price: 5.0, hourlyRate: 40 },
-  { name: 'ABS-CF', price: 3.5, hourlyRate: 40 },
-  { name: 'PC-CF', price: 6.0, hourlyRate: 40 },
-  { name: 'ASA-CF', price: 4.5, hourlyRate: 40 },
-  { name: 'PLA-CF', price: 3.0, hourlyRate: 35 },
-  { name: 'PETG-CF', price: 3.0, hourlyRate: 35 },
-  { name: 'ABS-GF', price: 3.5, hourlyRate: 40 },
-  { name: 'ASA-GF', price: 4.5, hourlyRate: 40 },
-  { name: 'HIPS', price: 3.5, hourlyRate: 30 },
-  { name: 'MATTE-PETG', price: 1.5, hourlyRate: 30 }
-];
+    const materials = [
+      { name: 'PETG', price: 1.0, hourlyRate: 30 },
+      { name: 'PLA', price: 1.5, hourlyRate: 30 },
+      { name: 'ABS', price: 2.5, hourlyRate: 40 },
+      { name: 'TPU', price: 3.0, hourlyRate: 30 },
+      { name: 'ASA', price: 3.0, hourlyRate: 40 },
+      { name: 'PC', price: 5.0, hourlyRate: 40 },
+      { name: 'ABS-CF', price: 3.5, hourlyRate: 40 },
+      { name: 'PC-CF', price: 6.0, hourlyRate: 40 },
+      { name: 'ASA-CF', price: 4.5, hourlyRate: 40 },
+      { name: 'PLA-CF', price: 3.0, hourlyRate: 35 },
+      { name: 'PETG-CF', price: 3.0, hourlyRate: 35 },
+      { name: 'ABS-GF', price: 3.5, hourlyRate: 40 },
+      { name: 'ASA-GF', price: 4.5, hourlyRate: 40 },
+      { name: 'HIPS', price: 3.5, hourlyRate: 30 },
+      { name: 'MATTE-PETG', price: 1.5, hourlyRate: 30 }
+    ];
 
-const materialEl = document.getElementById('material');
-const weightEl = document.getElementById('weight');
-const material2El = document.getElementById('material2'); 
-const weight2El = document.getElementById('weight2');     
-const secondSection = document.getElementById('secondMaterialSection');
-const toggleBtnText = document.getElementById('toggleBtnText');
+    const materialEl = document.getElementById('material');
+    const weightEl = document.getElementById('weight');
+    const material2El = document.getElementById('material2');
+    const weight2El = document.getElementById('weight2');
+    const secondSection = document.getElementById('secondMaterialSection');
+    const toggleBtnText = document.getElementById('toggleBtnText');
+    const hoursEl = document.getElementById('hours');
+    const multiplierEl = document.getElementById('multiplier');
+    const resultEl = document.getElementById('result');
+    const matCostEl = document.getElementById('matCost');
+    const laborCostEl = document.getElementById('laborCost');
+    const multOutEl = document.getElementById('multOut');
+    const rateNoteEl = document.getElementById('rateNote');
+    const priceTableEl = document.getElementById('priceTable');
 
-const hoursEl = document.getElementById('hours');
-const multiplierEl = document.getElementById('multiplier'); 
-const resultEl = document.getElementById('result');
-const priceTableEl = document.getElementById('priceTable'); // 若 HTML 沒此 ID 也不會卡死
+    let isDualMode = false;
 
-let isDualMode = false;
+    function initOptions(selectElement) {
+      if (!selectElement) return;
+      selectElement.innerHTML = '';
+      materials.forEach(mat => {
+        const option = document.createElement('option');
+        option.value = mat.name;
+        option.text = `${mat.name}（$${mat.price}/g，工時 $${mat.hourlyRate}/hr）`;
+        selectElement.add(option);
+      });
+    }
+    initOptions(materialEl);
+    initOptions(material2El);
 
-// 初始化選單
-function initOptions(selectElement) {
-  if (!selectElement) return;
-  selectElement.innerHTML = '';
-  materials.forEach(mat => {
-    const option = document.createElement('option');
-    option.value = mat.name;
-    option.text = `${mat.name} ($${mat.price}/g，工時 $${mat.hourlyRate}/hr)`;
-    selectElement.add(option);
-  });
-}
-initOptions(materialEl);
-initOptions(material2El);
+    function money(n) {
+      return `NT$ ${Math.round(n).toLocaleString('zh-TW')}`;
+    }
 
-// 切換雙材料模式
-function toggleDualMode() {
-  isDualMode = !isDualMode;
-  if (isDualMode) {
-    secondSection.classList.remove('hidden');
-    toggleBtnText.innerText = "切換為單一材料";
-  } else {
-    secondSection.classList.add('hidden');
-    toggleBtnText.innerText = "切換為雙材料模式";
-    weight2El.value = 0; 
-    calculatePrice();
-  }
-}
+    function toggleDualMode() {
+      isDualMode = !isDualMode;
+      secondSection.classList.toggle('is-on', isDualMode);
+      toggleBtnText.textContent = isDualMode ? '改回單一材料' : '加入第二種線材';
+      if (!isDualMode) weight2El.value = 0;
+      calculatePrice();
+    }
 
-// 計算價格邏輯
-function calculatePrice() {
-  const mat1Name = materialEl ? materialEl.value : '';
-  const w1 = parseFloat(weightEl ? weightEl.value : 0) || 0;
-  const hours = parseFloat(hoursEl ? hoursEl.value : 0) || 0;
-  const multiplier = parseFloat(multiplierEl ? multiplierEl.value : 1) || 1;
-  
-  const mat1Obj = materials.find(m => m.name === mat1Name) || materials[0];
-  
-  let totalMaterialCost = mat1Obj.price * w1;
-  let hourlyRateToUse = mat1Obj.hourlyRate;
+    function calculatePrice() {
+      const mat1Name = materialEl ? materialEl.value : '';
+      const w1 = parseFloat(weightEl ? weightEl.value : 0) || 0;
+      const hours = parseFloat(hoursEl ? hoursEl.value : 0) || 0;
+      const multiplier = parseFloat(multiplierEl ? multiplierEl.value : 1) || 1;
+      const mat1Obj = materials.find(m => m.name === mat1Name) || materials[0];
 
-  let mat2Name = "";
-  if (isDualMode) {
-    mat2Name = material2El.value;
-    const w2 = parseFloat(weight2El.value) || 0;
-    const mat2Obj = materials.find(m => m.name === mat2Name) || materials[0];
-    
-    totalMaterialCost += mat2Obj.price * w2;
-    hourlyRateToUse = Math.max(mat1Obj.hourlyRate, mat2Obj.hourlyRate);
-  }
+      let totalMaterialCost = mat1Obj.price * w1;
+      let hourlyRateToUse = mat1Obj.hourlyRate;
+      let mat2Name = '';
 
-  const totalLaborCost = hourlyRateToUse * hours;
-  const finalTotal = (totalMaterialCost + totalLaborCost) * multiplier;
-  if (resultEl) resultEl.innerText = `NT$ ${Math.round(finalTotal).toLocaleString()}`;
-
-  // 安全渲染價格表（避免 null 錯誤卡死全頁 JS）
-  if (priceTableEl) {
-    priceTableEl.innerHTML = '';
-    materials.forEach(mat => {
-      const tr = document.createElement('tr');
-      if (mat.name === mat1Name || (isDualMode && mat.name === mat2Name)) {
-        tr.className = 'bg-cyan-950/60 font-bold text-cyan-400';
-      } else {
-        tr.className = 'hover:bg-slate-800/40 transition';
+      if (isDualMode) {
+        mat2Name = material2El.value;
+        const w2 = parseFloat(weight2El.value) || 0;
+        const mat2Obj = materials.find(m => m.name === mat2Name) || materials[0];
+        totalMaterialCost += mat2Obj.price * w2;
+        hourlyRateToUse = Math.max(mat1Obj.hourlyRate, mat2Obj.hourlyRate);
       }
 
-      tr.innerHTML = `
-        <td class="py-2.5 px-4">${mat.name}</td>
-        <td class="py-2.5 px-4">NT$ ${mat.price} / g</td>
-        <td class="py-2.5 px-4">NT$ ${mat.hourlyRate} / hr</td>
-      `;
-      priceTableEl.appendChild(tr);
-    });
-  }
-}
+      const totalLaborCost = hourlyRateToUse * hours;
+      const finalTotal = (totalMaterialCost + totalLaborCost) * multiplier;
 
-[materialEl, weightEl, material2El, weight2El, hoursEl, multiplierEl].forEach(el => {
-  if (el) {
-    el.addEventListener('input', calculatePrice);
-    el.addEventListener('change', calculatePrice);
-  }
-});
+      if (matCostEl) matCostEl.textContent = money(totalMaterialCost);
+      if (laborCostEl) laborCostEl.textContent = money(totalLaborCost);
+      if (multOutEl) multOutEl.textContent = `× ${Number(multiplier.toFixed(2))}`;
+      if (rateNoteEl) rateNoteEl.textContent = `機時單價 NT$ ${hourlyRateToUse} / hr`;
+      if (resultEl) resultEl.textContent = money(finalTotal);
 
-calculatePrice();
-
-// Webhook 網址
-const GAS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzgCIgp09dn7OItIiZoAWrnTJDGRe8k0FOWvvVvrl8nuj_aJVSJg0vHY1tw4041lnosxA/exec";
-
-const gasForm = document.getElementById('gasForm');
-const submitBtn = document.getElementById('submitBtn');
-const statusMsg = document.getElementById('statusMsg');
-
-gasForm.addEventListener('submit', async function(e) {
-  e.preventDefault();
-
-  submitBtn.disabled = true;
-  submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 檔案上傳與資料處理中...`;
-  statusMsg.classList.add('hidden');
-
-  try {
-    const fileInput = document.getElementById('fileInput');
-    let fileData = null;
-
-    if (fileInput && fileInput.files.length > 0) {
-      const file = fileInput.files[0];
-      
-      // 檔案大小限制檢查 (Apps Script 建議 10MB-15MB 以下)
-      if (file.size > 15 * 1024 * 1024) {
-        throw new Error("檔案大小超過 15MB 限制，請改用雲端連結提供。");
-      }
-
-      fileData = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve({
-          fileName: file.name,
-          mimeType: file.type || "application/octet-stream",
-          base64: reader.result.split(',')[1]
+      if (priceTableEl) {
+        priceTableEl.innerHTML = '';
+        materials.forEach(mat => {
+          const tr = document.createElement('tr');
+          tr.className = (mat.name === mat1Name || (isDualMode && mat.name === mat2Name)) ? 'is-picked' : '';
+          tr.innerHTML = `
+            <td>${mat.name}</td>
+            <td>NT$ ${mat.price} / g</td>
+            <td>NT$ ${mat.hourlyRate} / hr</td>
+          `;
+          priceTableEl.appendChild(tr);
         });
-        reader.onerror = error => reject(error);
-        reader.readAsDataURL(file);
+      }
+    }
+
+    const toggleModeBtn = document.getElementById('toggleModeBtn');
+    if (toggleModeBtn) toggleModeBtn.addEventListener('click', toggleDualMode);
+    [materialEl, weightEl, material2El, weight2El, hoursEl, multiplierEl].forEach(el => {
+      if (!el) return;
+      el.addEventListener('input', calculatePrice);
+      el.addEventListener('change', calculatePrice);
+    });
+    calculatePrice();
+
+    const navToggle = document.getElementById('navToggle');
+    const siteNav = document.getElementById('siteNav');
+    navToggle.addEventListener('click', () => {
+      const open = siteNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.textContent = open ? '關閉' : '選單';
+    });
+    siteNav.addEventListener('click', (e) => {
+      if (!e.target.closest('a')) return;
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.textContent = '選單';
+    });
+
+    const fileInput = document.getElementById('fileInput');
+    const fileChosen = document.getElementById('fileChosen');
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      fileChosen.textContent = file ? file.name : '尚未選擇檔案';
+    });
+
+    const GAS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzgCIgp09dn7OItIiZoAWrnTJDGRe8k0FOWvvVvrl8nuj_aJVSJg0vHY1tw4041lnosxA/exec";
+    const gasForm = document.getElementById('gasForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    gasForm.addEventListener('reset', () => {
+      fileChosen.textContent = '尚未選擇檔案';
+    });
+
+    gasForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = '上傳與送出中';
+      statusMsg.hidden = true;
+
+      try {
+        let fileData = null;
+        if (fileInput.files.length > 0) {
+          const file = fileInput.files[0];
+          if (file.size > 15 * 1024 * 1024) {
+            throw new Error('檔案超過 15MB，請改貼雲端連結');
+          }
+          fileData = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve({
+              fileName: file.name,
+              mimeType: file.type || 'application/octet-stream',
+              base64: reader.result.split(',')[1]
+            });
+            reader.onerror = error => reject(error);
+            reader.readAsDataURL(file);
+          });
+        }
+
+        const payload = {
+          name: document.getElementById('custName').value,
+          contact: document.getElementById('custContact').value,
+          serviceType: document.getElementById('serviceType').value,
+          cloudLink: document.getElementById('cloudLink').value,
+          notes: document.getElementById('notes').value,
+          file: fileData
+        };
+
+        await fetch(GAS_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        showStatus('已送出。我們會在 24 小時內聯繫。', 'ok');
+        gasForm.reset();
+      } catch (err) {
+        showStatus(`${err.message}。也可以改用 LINE 聯繫。`, 'bad');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '送出評估需求';
+      }
+    });
+
+    function showStatus(msg, kind) {
+      statusMsg.hidden = false;
+      statusMsg.className = `note ${kind}`;
+      statusMsg.textContent = msg;
+    }
+  </script>
+  <script>
+    // --- 1. Three.js 場景建設 ---
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x020617);
+    scene.fog = new THREE.Fog(0x020617, 1800, 5200);
+
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.5, 8000);
+    camera.position.set(520, 480, 640);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    container.appendChild(renderer.domElement);
+
+    const orbitControls = new THREE.OrbitControls(camera, renderer.domElement);
+    orbitControls.enableDamping = true;
+    orbitControls.target.set(0, 140, 0);
+    orbitControls.update();
+
+    // TransformControls: 世界座標模式
+    const transformControls = new THREE.TransformControls(camera, renderer.domElement);
+    transformControls.setSpace('world');
+    scene.add(transformControls);
+
+    transformControls.addEventListener('dragging-changed', (event) => {
+      orbitControls.enabled = !event.value;
+      transformDragging = !!event.value;
+      if (!event.value) refreshTreeSupports();
+    });
+
+    // 光照系統
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.92);
+    scene.add(hemiLight);
+    const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.8);
+    dirLight1.position.set(300, 400, 200);
+    scene.add(dirLight1);
+    const dirLight2 = new THREE.DirectionalLight(0xbae6fd, 0.28);
+    dirLight2.position.set(-200, 100, -200);
+    scene.add(dirLight2);
+
+    // 成型範圍 34 × 32 × 34 cm。內部用 mm，順序對齊左下角尺寸：X × 高(Y) × Z。
+    const bedSize = { x: 340, y: 320, z: 340 };
+
+    const buildPlate = new THREE.Mesh(
+      new THREE.PlaneGeometry(bedSize.x, bedSize.z),
+      new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.DoubleSide, transparent: true, opacity: 0.72, depthWrite: false })
+    );
+    buildPlate.rotation.x = -Math.PI / 2;
+    buildPlate.position.y = -0.1;
+    scene.add(buildPlate);
+
+    const buildVolume = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(bedSize.x, bedSize.y, bedSize.z)),
+      new THREE.LineBasicMaterial({ color: 0x0e7490 })
+    );
+    buildVolume.position.y = bedSize.y / 2;
+    scene.add(buildVolume);
+
+    const worldGrid = new THREE.GridHelper(5000, 200, 0x1e293b, 0x0b1224);
+    worldGrid.position.y = 0;
+    worldGrid.material.transparent = true;
+    worldGrid.material.opacity = 0.5;
+    scene.add(worldGrid);
+
+    // --- 2. 線材庫 ---
+    // 密度、流量、最大流量、溫度、壓力提前來自 Creality Print 7.3。
+    // price / hourlyRate 是對外報價用的每克單價與機時費。rollPrice 是一捲 1 kg 的進價。
+    const MATERIALS = {
+      'PETG':    { price: 1.0, hourlyRate: 30, rollPrice: 220, density: 1.23, flowRatio: 0.97, maxVolumetric: 23, minLayer: 8, minSpeed: 20, nozzleTemp: 250, nozzleTempFirst: 250, nozzleMin: 220, nozzleMax: 270, bedTemp: 70, pressureAdvance: 0.072, diameter: 1.75, name: 'PETG' },
+      'PLA':     { price: 1.5, hourlyRate: 30, rollPrice: 350, density: 1.24, flowRatio: 0.95, maxVolumetric: 23, minLayer: 10, minSpeed: 20, nozzleTemp: 220, nozzleTempFirst: 220, nozzleMin: 190, nozzleMax: 240, bedTemp: 50, pressureAdvance: 0.05, diameter: 1.75, name: 'PLA' },
+      'ABS':     { price: 2.5, hourlyRate: 40, rollPrice: 250, density: 1.08, flowRatio: 0.95, maxVolumetric: 23, minLayer: 12, minSpeed: 20, nozzleTemp: 260, nozzleTempFirst: 260, nozzleMin: 230, nozzleMax: 260, bedTemp: 80, pressureAdvance: 0.03, diameter: 1.75, name: 'ABS' },
+      'TPU':     { price: 3.0, hourlyRate: 30, rollPrice: 600, density: 1.26, flowRatio: 1.00, maxVolumetric: 3,  minLayer: 8, minSpeed: 10, nozzleTemp: 220, nozzleTempFirst: 220, nozzleMin: 190, nozzleMax: 240, bedTemp: 40, pressureAdvance: 0.40, diameter: 1.75, name: 'TPU' },
+      'ASA':     { price: 3.0, hourlyRate: 40, rollPrice: 600, density: 1.15, flowRatio: 0.95, maxVolumetric: 18, minLayer: 12, minSpeed: 20, nozzleTemp: 270, nozzleTempFirst: 270, nozzleMin: 240, nozzleMax: 280, bedTemp: 100, pressureAdvance: 0.046, diameter: 1.75, name: 'ASA' },
+      'PC':      { price: 5.0, hourlyRate: 40, rollPrice: 750, density: 1.19, flowRatio: 0.95, maxVolumetric: 18, minLayer: 12, minSpeed: 20, nozzleTemp: 260, nozzleTempFirst: 260, nozzleMin: 250, nozzleMax: 270, bedTemp: 110, pressureAdvance: 0.03, diameter: 1.75, name: 'PC' },
+      'ABS-CF':  { price: 3.5, hourlyRate: 40, rollPrice: 700, density: 1.06, flowRatio: 0.95, maxVolumetric: 16, minLayer: 12, minSpeed: 20, nozzleTemp: 250, nozzleTempFirst: 250, nozzleMin: 240, nozzleMax: 250, bedTemp: 100, pressureAdvance: 0.048, diameter: 1.75, name: 'ABS-CF' },
+      'PC-CF':   { price: 6.0, hourlyRate: 40, rollPrice: 1500, density: 1.16, flowRatio: 0.83, maxVolumetric: 16, minLayer: 12, minSpeed: 20, nozzleTemp: 260, nozzleTempFirst: 260, nozzleMin: 260, nozzleMax: 260, bedTemp: 100, pressureAdvance: 0.05, diameter: 1.75, name: 'PC-CF' },
+      'ASA-CF':  { price: 4.5, hourlyRate: 40, rollPrice: 1200, density: 1.20, flowRatio: 0.92, maxVolumetric: 16, minLayer: 12, minSpeed: 20, nozzleTemp: 270, nozzleTempFirst: 270, nozzleMin: 250, nozzleMax: 280, bedTemp: 90, pressureAdvance: 0.036, diameter: 1.75, name: 'ASA-CF' },
+      'PLA-CF':  { price: 3.0, hourlyRate: 35, rollPrice: 700, density: 1.27, flowRatio: 0.95, maxVolumetric: 23, minLayer: 8, minSpeed: 20, nozzleTemp: 220, nozzleTempFirst: 220, nozzleMin: 190, nozzleMax: 240, bedTemp: 50, pressureAdvance: 0.04, diameter: 1.75, name: 'PLA-CF' },
+      'PETG-CF': { price: 3.0, hourlyRate: 35, rollPrice: 650, density: 1.25, flowRatio: 0.95, maxVolumetric: 10, minLayer: 8, minSpeed: 10, nozzleTemp: 250, nozzleTempFirst: 250, nozzleMin: 240, nozzleMax: 260, bedTemp: 80, pressureAdvance: 0.06, diameter: 1.75, name: 'PETG-CF' },
+      'ABS-GF':  { price: 3.5, hourlyRate: 40, rollPrice: 700, density: 1.08, flowRatio: 0.95, maxVolumetric: 12, minLayer: 12, minSpeed: 20, nozzleTemp: 270, nozzleTempFirst: 270, nozzleMin: 270, nozzleMax: 270, bedTemp: 100, pressureAdvance: 0.044, diameter: 1.75, name: 'ABS-GF' },
+      'HIPS':    { price: 3.5, hourlyRate: 30, rollPrice: 900, density: 1.05, flowRatio: 0.926, maxVolumetric: 4, minLayer: 3, minSpeed: 10, nozzleTemp: 240, nozzleTempFirst: 240, nozzleMin: 220, nozzleMax: 250, bedTemp: 100, pressureAdvance: 0.02, diameter: 1.75, name: 'HIPS' }
+    };
+    const ELECTRICITY_PER_HOUR = 10;
+    const ACCOUNTING_RATE = 0.10;
+
+    // 預設對應 0.20 mm Standard @Creality K1C 0.4 nozzle。噴嘴和層高會整組換掉。
+    const SLICE = {
+      nozzle: 0.4,
+      layerHeight: 0.2,
+      initialLayerHeight: 0.2,
+      wallLoops: 2,
+      topLayers: 5,
+      bottomLayers: 3,
+      outerLineWidth: 0.42,
+      innerLineWidth: 0.45,
+      infillLineWidth: 0.45,
+      solidLineWidth: 0.42,
+      supportLineWidth: 0.42,
+      outerWallSpeed: 200,
+      innerWallSpeed: 250,
+      infillSpeed: 270,
+      solidSpeed: 250,
+      topSpeed: 200,
+      supportSpeed: 150,
+      supportInterfaceSpeed: 80,
+      supportAngle: 30,
+      tipDiameter: 0.8,
+      branchDiameter: 2,
+      branchAngle: 40,
+      preferredAngle: 25,
+      diameterAngle: 5,
+      topRate: 30,
+      interfaceLayers: 2,
+      interfaceSpacing: 0.5,
+      doubleWallDiameter: 3,
+      xyDistance: 0.35,
+      bottomGap: 0.2,
+      brimWidth: 3,
+      supportTopGap: 0.2,
+      outerAccel: 3000,
+      innerAccel: 3000,
+      infillAccel: 10000,
+      topAccel: 2000,
+      supportAccel: 3000,
+      travelSpeed: 500,
+      travelAccel: 10000,
+      initialSpeed: 60
+    };
+
+    let currentMesh = null;
+    let currentFileName = 'model.stl';
+    let modelVolume = 0;
+    let supportMeshGroup = null;
+    let supportVolumeGrams = 0;
+    let supportVolumeCm3 = 0;
+    let supportRefreshSuspended = false;
+    let previewSuspended = false;
+    let transformDragging = false;
+    let regionCache = null;
+    let treeEdges = [];
+    let supportByY = new Map();
+    let sliceCache = null;
+    let sliceLines = null;
+
+    // --- 3. Undo (Ctrl+Z) ---
+    const historyStack = [];
+
+    function saveHistoryState() {
+      if (!currentMesh) return;
+      historyStack.push({
+        position: currentMesh.position.clone(),
+        rotation: currentMesh.rotation.clone(),
+        scale: currentMesh.scale.clone()
+      });
+      if (historyStack.length > 30) historyStack.shift();
+    }
+
+    function undoLastAction() {
+      if (historyStack.length === 0 || !currentMesh) return;
+      const prev = historyStack.pop();
+      currentMesh.position.copy(prev.position);
+      currentMesh.rotation.copy(prev.rotation);
+      if (prev.scale) currentMesh.scale.copy(prev.scale);
+      currentMesh.updateMatrixWorld(true);
+      updateNumericInputsFromMesh();
+      updateDimensionDisplay();
+      clearAnalysisModes();
+      refreshTreeSupports();
+    }
+
+    transformControls.addEventListener('mouseDown', () => {
+      saveHistoryState();
+      removeTreeSupports();
+    });
+
+    transformControls.addEventListener('objectChange', () => {
+      updateNumericInputsFromMesh();
+      updateDimensionDisplay();
+      clearAnalysisModes();
+    });
+
+    // --- 4. 數值輸入與世界座標強綁定 ---
+    const inRotX = document.getElementById('rot-x');
+    const inRotY = document.getElementById('rot-y');
+    const inRotZ = document.getElementById('rot-z');
+
+    function updateNumericInputsFromMesh() {
+      if (!currentMesh) return;
+      inRotX.value = (THREE.MathUtils.radToDeg(currentMesh.rotation.x)).toFixed(1);
+      inRotY.value = (THREE.MathUtils.radToDeg(currentMesh.rotation.y)).toFixed(1);
+      inRotZ.value = (THREE.MathUtils.radToDeg(currentMesh.rotation.z)).toFixed(1);
+    }
+
+    function applyInputsToMesh(save = true) {
+      if (!currentMesh) return;
+      if (save) saveHistoryState();
+
+      currentMesh.rotation.set(
+        THREE.MathUtils.degToRad(parseFloat(inRotX.value || 0)),
+        THREE.MathUtils.degToRad(parseFloat(inRotY.value || 0)),
+        THREE.MathUtils.degToRad(parseFloat(inRotZ.value || 0))
+      );
+
+      currentMesh.updateMatrixWorld(true);
+      transformControls.setSpace('world');
+      updateDimensionDisplay();
+      clearAnalysisModes();
+      if (!supportRefreshSuspended) refreshTreeSupports();
+    }
+
+    [inRotX, inRotY, inRotZ].forEach(input => {
+      input.addEventListener('change', () => applyInputsToMesh(true));
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') applyInputsToMesh(true); });
+    });
+
+    // 貼齊底板
+    function dropMeshToBed() {
+      if (!currentMesh) return;
+      saveHistoryState();
+      currentMesh.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(currentMesh);
+      currentMesh.position.y -= box.min.y;
+      currentMesh.updateMatrixWorld(true);
+      
+      updateNumericInputsFromMesh();
+      updateDimensionDisplay();
+      clearAnalysisModes();
+      refreshTreeSupports();
+    }
+
+    document.getElementById('btn-drop-bed').addEventListener('click', dropMeshToBed);
+
+    // --- 6. 左下角尺寸 ---
+    const unitSelector = document.getElementById('unit-selector');
+    const dimXEl = document.getElementById('dim-x');
+    const dimYEl = document.getElementById('dim-y');
+    const dimZEl = document.getElementById('dim-z');
+
+    function updateDimensionDisplay() {
+      if (!currentMesh) {
+        dimXEl.textContent = '0.00';
+        dimYEl.textContent = '0.00';
+        dimZEl.textContent = '0.00';
+        updateBedWarning();
+        return;
+      }
+
+      currentMesh.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(currentMesh);
+      const size = new THREE.Vector3();
+      box.getSize(size);
+
+      const unit = unitSelector.value;
+      let factor = 0.1;
+      let fixed = 2;
+
+      if (unit === 'mm') { factor = 1.0; fixed = 1; }
+      else if (unit === 'cm') { factor = 0.1; fixed = 2; }
+      else if (unit === 'm') { factor = 0.001; fixed = 3; }
+
+      dimXEl.textContent = (size.x * factor).toFixed(fixed);
+      dimYEl.textContent = (size.y * factor).toFixed(fixed);
+      dimZEl.textContent = (size.z * factor).toFixed(fixed);
+      updateBedWarning();
+    }
+
+    function updateBedWarning() {
+      const el = document.getElementById('bed-warning');
+      if (!currentMesh) {
+        el.classList.add('hidden');
+        return;
+      }
+      currentMesh.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(currentMesh);
+      const halfX = bedSize.x / 2;
+      const halfZ = bedSize.z / 2;
+      const outX = box.min.x < -halfX - 0.05 || box.max.x > halfX + 0.05;
+      const outZ = box.min.z < -halfZ - 0.05 || box.max.z > halfZ + 0.05;
+      const tooTall = box.max.y > bedSize.y + 0.05;
+      const below = box.min.y < -0.5;
+      if (!outX && !outZ && !tooTall && !below) {
+        el.classList.add('hidden');
+        placeOverhangWarning();
+        return;
+      }
+      el.classList.remove('hidden');
+      const range = `${bedSize.x / 10} × ${bedSize.y / 10} × ${bedSize.z / 10} cm`;
+      if (below && !outX && !outZ && !tooTall) el.textContent = '模型低於列印平台';
+      else if (below) el.textContent = '模型超出成型範圍，且有一部分低於底板';
+      else el.textContent = `模型超出成型範圍 ${range}`;
+      placeOverhangWarning();
+    }
+
+    function placeOverhangWarning() {
+      const el = document.getElementById('overhang-warning');
+      const bed = document.getElementById('bed-warning');
+      if (!el) return;
+      const bedOn = bed && !bed.classList.contains('hidden');
+      el.style.top = bedOn ? '58px' : '16px';
+    }
+
+    unitSelector.addEventListener('change', updateDimensionDisplay);
+
+    // 面板寬度拖曳
+    const resizer = document.getElementById('panel-resizer');
+    const sidePanel = document.getElementById('side-panel');
+    let isResizing = false;
+
+    resizer.addEventListener('pointerdown', (e) => {
+      isResizing = true;
+      resizer.classList.add('resizing');
+      document.body.style.cursor = 'col-resize';
+      resizer.setPointerCapture(e.pointerId);
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isResizing) return;
+      const bounds = document.getElementById('slicer').getBoundingClientRect();
+      const newWidth = bounds.right - e.clientX;
+      const maxWidth = Math.min(560, bounds.width - 280);
+      if (newWidth >= 300 && newWidth <= maxWidth) {
+        sidePanel.style.width = `${newWidth}px`;
+        onWindowResize();
+      }
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (isResizing) {
+        isResizing = false;
+        resizer.classList.remove('resizing');
+        document.body.style.cursor = 'default';
+        try { resizer.releasePointerCapture(e.pointerId); } catch(err){}
+      }
+    });
+
+    function calculateVolume(geometry) {
+      try {
+        const pos = geometry.attributes.position;
+        if (!pos) return 0;
+        const count = pos.count / 3;
+        let sum = 0;
+        const p1 = new THREE.Vector3(), p2 = new THREE.Vector3(), p3 = new THREE.Vector3();
+
+        for (let i = 0; i < count; i++) {
+          p1.fromBufferAttribute(pos, i * 3);
+          p2.fromBufferAttribute(pos, i * 3 + 1);
+          p3.fromBufferAttribute(pos, i * 3 + 2);
+          sum += p1.dot(p2.cross(p3)) / 6.0;
+        }
+        const vol = Math.abs(sum) / 1000.0;
+        return isNaN(vol) || !isFinite(vol) ? 0 : vol;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    // --- 7. 清理模式 (三模式互斥) ---
+    function clearAnalysisModes() {
+      updateDecisionMetrics();
+    }
+
+    // --- 8. STL 檔案載入流程 ---
+    const stlLoader = new THREE.STLLoader();
+    const uploadInput = document.getElementById('stl-upload');
+
+    function groupToGeometry(root) {
+      const positions = [];
+      const temps = [];
+      const v = new THREE.Vector3();
+      root.updateMatrixWorld(true);
+      root.traverse((obj) => {
+        if (!obj.isMesh || !obj.geometry || !obj.geometry.attributes.position) return;
+        const source = obj.geometry;
+        const geom = source.index ? source.toNonIndexed() : source;
+        if (geom !== source) temps.push(geom);
+        const pos = geom.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(obj.matrixWorld);
+          positions.push(v.x, v.y, v.z);
+        }
+      });
+      temps.forEach((geom) => geom.dispose());
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      return geometry;
+    }
+
+    function unitScaleFrom3mf(buffer) {
+      const factors = { micron: 0.001, millimeter: 1, centimeter: 10, inch: 25.4, foot: 304.8, meter: 1000 };
+      try {
+        const zip = fflate.unzipSync(new Uint8Array(buffer));
+        const name = Object.keys(zip).find((entry) => /(?:^|\/)3D\/.*\.model$/i.test(entry));
+        if (!name) return 1;
+        const xml = new TextDecoder().decode(zip[name]);
+        const unit = ((xml.match(/<model\b[^>]*\bunit\s*=\s*"([^"]+)"/i) || [])[1] || 'millimeter').toLowerCase();
+        return factors[unit] || 1;
+      } catch (err) {
+        return 1;
+      }
+    }
+
+    function placeLoadedGeometry(geometry) {
+      if (currentMesh) {
+        transformControls.detach();
+        scene.remove(currentMesh);
+        if (currentMesh.geometry) currentMesh.geometry.dispose();
+        currentMesh = null;
+      }
+      removeTreeSupports();
+      regionCache = null;
+      clearAnalysisModes();
+      historyStack.length = 0;
+
+      geometry.rotateX(THREE.MathUtils.degToRad(270));
+      geometry.computeVertexNormals();
+      geometry.computeBoundingBox();
+      const boxInit = geometry.boundingBox;
+      const centerX = (boxInit.max.x + boxInit.min.x) / 2;
+      const centerZ = (boxInit.max.z + boxInit.min.z) / 2;
+      geometry.translate(-centerX, -boxInit.min.y, -centerZ);
+      geometry.computeBoundingBox();
+
+      modelVolume = calculateVolume(geometry);
+      currentMesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
+        color: 0xc5d4e0,
+        roughness: 0.58,
+        metalness: 0.02
+      }));
+      currentMesh.position.set(0, 0, 0);
+      currentMesh.rotation.set(0, 0, 0);
+      scene.add(currentMesh);
+      currentMesh.updateMatrixWorld(true);
+      transformControls.setSpace('world');
+      transformControls.attach(currentMesh);
+      transformControls.setMode('rotate');
+      document.getElementById('transform-toolbar').classList.remove('hidden');
+
+      const size = new THREE.Vector3();
+      geometry.boundingBox.getSize(size);
+      const maxDim = Math.max(size.x, size.y, size.z) || 100;
+      camera.position.set(maxDim * 1.8, maxDim * 1.5, maxDim * 2.2);
+      orbitControls.target.set(0, size.y / 2, 0);
+      orbitControls.update();
+      refreshTreeSupports();
+      updateNumericInputsFromMesh();
+      updateDimensionDisplay();
+    }
+
+    function loadSTLFile(file) {
+      if (!file) return;
+      currentFileName = file.name || 'model.stl';
+      document.getElementById('file-name').textContent = currentFileName;
+
+      const reader = new FileReader();
+      setSliceLoading(true);
+      reader.onerror = () => {
+        setSliceLoading(false);
+        alert('檔案讀取失敗');
+      };
+      reader.onload = function (event) {
+        sliceRunning = true;
+        try {
+          let geometry = null;
+          try {
+            geometry = stlLoader.parse(event.target.result);
+            if (!geometry || !geometry.attributes.position || geometry.attributes.position.count === 0) {
+              throw new Error('未包含有效頂點');
+            }
+          } catch (parseErr) {
+            alert('STL 檔案格式損壞或不相容。');
+            return;
+          }
+          try {
+            placeLoadedGeometry(geometry);
+          } catch (meshErr) {
+            alert('這個 STL 無法放上平台。');
+          }
+        } finally {
+          sliceRunning = false;
+          if (!sliceQueued && !sliceJob) setSliceLoading(false);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function bake3mfMesh(meshXml, transformStr) {
+      if (!transformStr) return meshXml;
+      const t = transformStr.trim().split(/\s+/).map(Number);
+      if (t.length < 12) return meshXml;
+      const tiny = Math.abs(t[9]) < 1e-4 && Math.abs(t[10]) < 1e-4 && Math.abs(t[11]) < 1e-4;
+      const identity = t[0] === 1 && t[1] === 0 && t[2] === 0 && t[3] === 0 && t[4] === 1 && t[5] === 0 && t[6] === 0 && t[7] === 0 && t[8] === 1 && tiny;
+      if (identity) return meshXml;
+      return meshXml.replace(/<vertex\b[^>]*\/>/gi, (tag) => {
+        const x = parseFloat((tag.match(/\bx="([^"]+)"/i) || [])[1]);
+        const y = parseFloat((tag.match(/\by="([^"]+)"/i) || [])[1]);
+        const z = parseFloat((tag.match(/\bz="([^"]+)"/i) || [])[1]);
+        if (!isFinite(x) || !isFinite(y) || !isFinite(z)) return tag;
+        const nx = t[0] * x + t[3] * y + t[6] * z + t[9];
+        const ny = t[1] * x + t[4] * y + t[7] * z + t[10];
+        const nz = t[2] * x + t[5] * y + t[8] * z + t[11];
+        return `<vertex x="${nx}" y="${ny}" z="${nz}"/>`;
       });
     }
 
-    const payload = {
-      name: document.getElementById('custName').value,
-      contact: document.getElementById('custContact').value,
-      serviceType: document.getElementById('serviceType').value,
-      cloudLink: document.getElementById('cloudLink').value,
-      notes: document.getElementById('notes').value,
-      file: fileData
-    };
+    function merge3mfMeshes(meshes) {
+      let vCount = 0;
+      const vertParts = [];
+      const triParts = [];
+      meshes.forEach((mesh) => {
+        const verts = mesh.match(/<vertices\b[^>]*>[\s\S]*?<\/vertices>/i);
+        const tris = mesh.match(/<triangles\b[^>]*>[\s\S]*?<\/triangles>/i);
+        if (!verts || !tris) return;
+        const vNodes = verts[0].match(/<vertex\b[^>]*\/>/gi) || [];
+        vertParts.push(vNodes.join(''));
+        const offset = vCount;
+        vCount += vNodes.length;
+        const tNodes = (tris[0].match(/<triangle\b[^>]*\/>/gi) || []).map((tag) => (
+          tag.replace(/\bv([123])="(\d+)"/gi, (_, slot, n) => `v${slot}="${Number(n) + offset}"`)
+        ));
+        triParts.push(tNodes.join(''));
+      });
+      if (!vCount) return null;
+      return `<mesh><vertices>${vertParts.join('')}</vertices><triangles>${triParts.join('')}</triangles></mesh>`;
+    }
 
-    // 使用 no-cors 模式發送，避開 Google Apps Script 重導向造成的 CORS/JSON 解析失敗
-    await fetch(GAS_WEBHOOK_URL, {
-      method: 'POST',
-      mode: 'no-cors', 
-      headers: {
-        'Content-Type': 'text/plain;charset=utf-8'
-      },
-      body: JSON.stringify(payload)
+    function inlineExternal3mf(buffer) {
+      const zip = fflate.unzipSync(new Uint8Array(buffer));
+      const dec = new TextDecoder();
+      const rootKey = Object.keys(zip).find((name) => /(^|\/)3d\/3dmodel\.model$/i.test(name));
+      if (!rootKey) return buffer;
+      let root = dec.decode(zip[rootKey]);
+      if (!/(?:^|\s)(?:[\w.-]+:)?path="/i.test(root)) return buffer;
+      const models = {};
+      Object.keys(zip).forEach((name) => {
+        if (/\.model$/i.test(name)) models[name.replace(/\\/g, '/').replace(/^\//, '')] = dec.decode(zip[name]);
+      });
+      function modelByPath(path) {
+        const clean = path.replace(/^\//, '');
+        if (models[clean]) return models[clean];
+        const base = clean.split('/').pop().toLowerCase();
+        const key = Object.keys(models).find((name) => name.toLowerCase().endsWith(base));
+        return key ? models[key] : null;
+      }
+      function meshOf(xml, objectId) {
+        const obj = xml.match(new RegExp(`<object\\b[^>]*\\bid="${objectId}"(?![\\d])[^>]*>[\\s\\S]*?</object>`, 'i'));
+        if (!obj) return null;
+        const mesh = obj[0].match(/<mesh\b[\s\S]*?<\/mesh>/i);
+        return mesh ? mesh[0] : null;
+      }
+      const next = root.replace(/<components\b[^>]*>[\s\S]*?<\/components>/gi, (block) => {
+        const comps = [...block.matchAll(/<component\b([^>]*?)(?:\/>|>[\s\S]*?<\/component>)/gi)];
+        if (!comps.length) return block;
+        const meshes = [];
+        for (let i = 0; i < comps.length; i++) {
+          const attrs = comps[i][1];
+          const path = (attrs.match(/\b(?:[\w.-]+:)?path="([^"]+)"/i) || [])[1];
+          const id = (attrs.match(/\bobjectid="([^"]+)"/i) || [])[1];
+          if (!path || !id) return block;
+          const xml = modelByPath(path);
+          const mesh = xml && meshOf(xml, id);
+          if (!mesh) return block;
+          const transform = (attrs.match(/\btransform="([^"]+)"/i) || [])[1];
+          meshes.push(bake3mfMesh(mesh, transform));
+        }
+        return meshes.length === 1 ? meshes[0] : (merge3mfMeshes(meshes) || block);
+      });
+      if (next === root) return buffer;
+      zip[rootKey] = new TextEncoder().encode(next);
+      const packed = fflate.zipSync(zip);
+      return packed.buffer.slice(packed.byteOffset, packed.byteOffset + packed.byteLength);
+    }
+
+    function load3MFFile(file) {
+      if (!file) return;
+      currentFileName = file.name || 'model.3mf';
+      document.getElementById('file-name').textContent = currentFileName;
+
+      const reader = new FileReader();
+      setSliceLoading(true);
+      reader.onerror = () => {
+        setSliceLoading(false);
+        alert('檔案讀取失敗');
+      };
+      reader.onload = function (event) {
+        sliceRunning = true;
+        try {
+          let geometry = null;
+          try {
+            if (typeof fflate === 'undefined' || !THREE.ThreeMFLoader) throw new Error('loader');
+            const prepared = inlineExternal3mf(event.target.result);
+            const group = new THREE.ThreeMFLoader().parse(prepared);
+            if (!group) throw new Error('empty');
+            geometry = groupToGeometry(group);
+            const scale = unitScaleFrom3mf(prepared);
+            if (scale !== 1) geometry.scale(scale, scale, scale);
+            if (!geometry.attributes.position || geometry.attributes.position.count === 0) {
+              throw new Error('未包含有效頂點');
+            }
+          } catch (parseErr) {
+            alert('3MF 檔案格式損壞或不相容。');
+            return;
+          }
+          try {
+            placeLoadedGeometry(geometry);
+          } catch (meshErr) {
+            alert('這個 3MF 無法放上平台。');
+          }
+        } finally {
+          sliceRunning = false;
+          if (!sliceQueued && !sliceJob) setSliceLoading(false);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function loadModelFile(file) {
+      const name = (file && file.name) || '';
+      if (/\.3mf$/i.test(name)) load3MFFile(file);
+      else if (/\.stl$/i.test(name)) loadSTLFile(file);
+      else alert('請選擇 .stl 或 .3mf 檔案');
+    }
+
+    uploadInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      loadModelFile(file);
+      uploadInput.value = '';
     });
 
-    // 只要發送過程沒有拋出網路中斷異常，即代表 GAS 已順利接收
-    showStatus("✅ 需求已成功送出！資料已自動寫入後台紀錄，我們將會於24小時內與您聯繫", "bg-emerald-950 text-emerald-300 border border-emerald-800");
-    gasForm.reset();
+    const stlDropZone = document.getElementById('stl-dropzone');
+    ['dragenter', 'dragover'].forEach((type) => {
+      stlDropZone.addEventListener(type, (e) => {
+        e.preventDefault();
+        stlDropZone.classList.add('drop-active');
+      });
+    });
+    stlDropZone.addEventListener('dragleave', () => stlDropZone.classList.remove('drop-active'));
+    stlDropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      stlDropZone.classList.remove('drop-active');
+      const files = e.dataTransfer ? e.dataTransfer.files : [];
+      const file = Array.from(files).find((f) => /\.(stl|3mf)$/i.test(f.name));
+      if (file) loadModelFile(file);
+      else if (files.length) alert('請拖放 .stl 或 .3mf 檔案');
+    });
+    window.addEventListener('dragover', (e) => e.preventDefault());
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      stlDropZone.classList.remove('drop-active');
+      if (e.target === stlDropZone || stlDropZone.contains(e.target)) return;
+      const files = e.dataTransfer ? e.dataTransfer.files : [];
+      const file = Array.from(files).find((f) => /\.(stl|3mf)$/i.test(f.name));
+      if (file) loadModelFile(file);
+      else if (files.length) alert('請拖放 .stl 或 .3mf 檔案');
+    });
 
-  } catch (err) {
-    showStatus("❌ 傳送失敗：" + err.message + "。請改透過右下角 LINE 直接聯繫我們！", "bg-rose-950 text-rose-300 border border-rose-800");
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> 送出評估需求`;
-  }
-});
+    function removeTreeSupports() {
+      if (supportMeshGroup) {
+        scene.remove(supportMeshGroup);
+        supportMeshGroup.traverse((obj) => {
+          if (obj.geometry) obj.geometry.dispose();
+        });
+        supportMeshGroup = null;
+      }
+      treeEdges = [];
+      supportByY = new Map();
+      supportVolumeCm3 = 0;
+      supportVolumeGrams = 0;
+    }
 
-function showStatus(msg, classes) {
-  statusMsg.className = `p-4 rounded-lg text-xs text-center font-semibold ${classes}`;
-  statusMsg.innerText = msg;
-  statusMsg.classList.remove('hidden');
-}
+    let sliceRunning = false;
+    let sliceQueued = false;
+    let sliceJob = null;
+
+    function setSliceLoading(on) {
+      const el = document.getElementById('slice-loading');
+      if (!el) return;
+      el.classList.toggle('hidden', !on);
+      el.setAttribute('aria-busy', on ? 'true' : 'false');
+    }
+
+    function runSlice(work) {
+      sliceJob = work;
+      setSliceLoading(true);
+      if (sliceQueued || sliceRunning) return;
+      sliceQueued = true;
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          sliceQueued = false;
+          const job = sliceJob;
+          sliceJob = null;
+          sliceRunning = true;
+          try { if (job) job(); }
+          finally {
+            sliceRunning = false;
+            if (sliceJob) runSlice(sliceJob);
+            else setSliceLoading(false);
+          }
+        }, 32);
+      });
+    }
+
+    function refreshTreeSupports() {
+      const go = () => {
+        removeTreeSupports();
+        const toggle = document.getElementById('tree-support-toggle');
+        const on = toggle && toggle.checked;
+        if (!on || !currentMesh) {
+          updateDecisionMetrics();
+          return;
+        }
+        const result = generateTreeSupports(currentMesh);
+        supportMeshGroup = result.group;
+        supportVolumeCm3 = result.volumeCm3;
+        treeEdges = result.edges || [];
+        scene.add(supportMeshGroup);
+        updateDecisionMetrics();
+      };
+      if (sliceRunning) go();
+      else runSlice(go);
+    }
+
+    function wallThicknessMm() {
+      return SLICE.outerLineWidth + Math.max(0, SLICE.wallLoops - 1) * SLICE.innerLineWidth;
+    }
+
+    function estimateRegions(mesh) {
+      const pos = mesh.geometry.attributes.position;
+      const count = pos.count / 3;
+      const vA = new THREE.Vector3();
+      const vB = new THREE.Vector3();
+      const vC = new THREE.Vector3();
+      const ab = new THREE.Vector3();
+      const ac = new THREE.Vector3();
+      const normal = new THREE.Vector3();
+      let topArea = 0;
+      let bottomArea = 0;
+      let wallArea = 0;
+      for (let i = 0; i < count; i++) {
+        vA.fromBufferAttribute(pos, i * 3).applyMatrix4(mesh.matrixWorld);
+        vB.fromBufferAttribute(pos, i * 3 + 1).applyMatrix4(mesh.matrixWorld);
+        vC.fromBufferAttribute(pos, i * 3 + 2).applyMatrix4(mesh.matrixWorld);
+        ab.subVectors(vB, vA);
+        ac.subVectors(vC, vA);
+        normal.crossVectors(ab, ac);
+        const area = normal.length() * 0.5;
+        if (area < 1e-8) continue;
+        normal.multiplyScalar(1 / (area * 2));
+        if (normal.y > 0.5) topArea += area;
+        else if (normal.y < -0.5) bottomArea += area;
+        else wallArea += area;
+      }
+      return { topArea, bottomArea, wallArea };
+    }
+
+    function getRegions(mesh) {
+      mesh.updateMatrixWorld(true);
+      const el = mesh.matrixWorld.elements;
+      let key = '';
+      for (let i = 0; i < 16; i++) key += el[i].toFixed(4) + ',';
+      if (regionCache && regionCache.mesh === mesh && regionCache.key === key) return regionCache;
+      const regions = estimateRegions(mesh);
+      regionCache = { mesh, key, topArea: regions.topArea, bottomArea: regions.bottomArea, wallArea: regions.wallArea };
+      return regionCache;
+    }
+
+    function limitedSpeed(speed, width, mat, height) {
+      const flow = mat.flowRatio || 1;
+      const h = height || SLICE.layerHeight;
+      if (!(h > 0) || !(speed > 0)) return speed;
+      const vol = width * h * speed * flow;
+      if (mat.maxVolumetric && vol > mat.maxVolumetric) return speed * mat.maxVolumetric / vol;
+      return speed;
+    }
+
+    function moveSeconds(length, speed, accel) {
+      if (length <= 0.05 || speed <= 1 || accel <= 1) return 0;
+      const ramp = speed * speed / accel;
+      if (length <= ramp) {
+        const peak = Math.sqrt(length * accel);
+        return 2 * peak / accel;
+      }
+      return (length - ramp) / speed + 2 * speed / accel;
+    }
+
+    function pushTube(P, I, path) {
+      const sides = 14;
+      if (!path || path.length < 2) return;
+      const base = P.length / 3;
+      let px = 1, py = 0, pz = 0;
+      for (let i = 0; i < path.length; i++) {
+        const prev = path[Math.max(0, i - 1)];
+        const next = path[Math.min(path.length - 1, i + 1)];
+        let dx = next.x - prev.x, dy = next.y - prev.y, dz = next.z - prev.z;
+        const len = Math.hypot(dx, dy, dz) || 1;
+        dx /= len; dy /= len; dz /= len;
+        let dot = px * dx + py * dy + pz * dz;
+        let nx = px - dx * dot, ny = py - dy * dot, nz = pz - dz * dot;
+        let nl = Math.hypot(nx, ny, nz);
+        if (nl < 1e-4) {
+          if (Math.abs(dy) < 0.9) { nx = dy; ny = -dx; nz = 0; }
+          else { nx = 0; ny = dz; nz = -dy; }
+          nl = Math.hypot(nx, ny, nz) || 1;
+        }
+        nx /= nl; ny /= nl; nz /= nl;
+        px = nx; py = ny; pz = nz;
+        const tx = dy * nz - dz * ny;
+        const ty = dz * nx - dx * nz;
+        const tz = dx * ny - dy * nx;
+        const p = path[i];
+        const r = Math.max(p.r, 0.12);
+        for (let s = 0; s < sides; s++) {
+          const ang = s / sides * Math.PI * 2;
+          const c = Math.cos(ang), sn = Math.sin(ang);
+          P.push(
+            p.x + (nx * c + tx * sn) * r,
+            p.y + (ny * c + ty * sn) * r,
+            p.z + (nz * c + tz * sn) * r
+          );
+        }
+      }
+      for (let i = 0; i < path.length - 1; i++) {
+        for (let s = 0; s < sides; s++) {
+          const n = (s + 1) % sides;
+          const a0 = base + i * sides + s;
+          const a1 = base + i * sides + n;
+          const b0 = base + (i + 1) * sides + s;
+          const b1 = base + (i + 1) * sides + n;
+          I.push(a0, b0, a1, a1, b0, b1);
+        }
+      }
+    }
+
+    function pushFrustum(P, I, ax, ay, az, ar, bx, by, bz, br) {
+      const sides = 10;
+      const dx = bx - ax, dy = by - ay, dz = bz - az;
+      const len = Math.hypot(dx, dy, dz) || 1;
+      const ux = dx / len, uy = dy / len, uz = dz / len;
+      let hx = 0, hy = 1, hz = 0;
+      if (Math.abs(uy) > 0.9) { hx = 1; hy = 0; hz = 0; }
+      let sx = uy * hz - uz * hy;
+      let sy = uz * hx - ux * hz;
+      let sz = ux * hy - uy * hx;
+      const sl = Math.hypot(sx, sy, sz) || 1;
+      sx /= sl; sy /= sl; sz /= sl;
+      const tx = uy * sz - uz * sy;
+      const ty = uz * sx - ux * sz;
+      const tz = ux * sy - uy * sx;
+      const base = P.length / 3;
+      for (let s = 0; s < sides; s++) {
+        const a = s / sides * Math.PI * 2;
+        const c = Math.cos(a), sn = Math.sin(a);
+        const ox = sx * c + tx * sn;
+        const oy = sy * c + ty * sn;
+        const oz = sz * c + tz * sn;
+        P.push(ax + ox * ar, ay + oy * ar, az + oz * ar);
+        P.push(bx + ox * br, by + oy * br, bz + oz * br);
+      }
+      for (let s = 0; s < sides; s++) {
+        const n = (s + 1) % sides;
+        const a0 = base + s * 2;
+        const a1 = a0 + 1;
+        const b0 = base + n * 2;
+        const b1 = b0 + 1;
+        I.push(a0, b0, a1, a1, b0, b1);
+      }
+    }
+
+    // 有機樹近似：只補下層托不住的懸空（約 30°），尖端依 30% 密度，
+    // 枝徑隨落下層數加粗，可停在模型上。接觸面兩層，直徑超過雙牆門檻改兩圈。
+    function generateTreeSupports(mesh) {
+      mesh.updateMatrixWorld(true);
+      const cache = ensureSliceCache();
+      const group = new THREE.Group();
+      group.name = 'tree-supports-group';
+      supportByY = new Map();
+      if (!cache || !cache.layers.length) return { group, count: 0, volumeCm3: 0, edges: [] };
+
+      const angle = (SLICE.supportAngle || 30) * Math.PI / 180;
+      let minH = SLICE.layerHeight;
+      let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      cache.layers.forEach((layer) => {
+        if (layer.height > 0.03 && layer.height < minH) minH = layer.height;
+        (layer.loops || []).forEach((loop) => {
+          if (!loop.closed) return;
+          const p = loop.pts;
+          for (let i = 0; i < p.length; i += 2) {
+            if (p[i] < minX) minX = p[i];
+            if (p[i] > maxX) maxX = p[i];
+            if (p[i + 1] < minZ) minZ = p[i + 1];
+            if (p[i + 1] > maxZ) maxZ = p[i + 1];
+          }
+        });
+      });
+      if (!isFinite(minX)) return { group, count: 0, volumeCm3: 0, edges: [] };
+
+      const reachMin = Math.max(minH, 0.04) / Math.tan(angle);
+      let cell = Math.min(0.5, Math.max(0.2, reachMin));
+      const spanX = Math.max(maxX - minX, cell);
+      const spanZ = Math.max(maxZ - minZ, cell);
+      if ((spanX / cell) * (spanZ / cell) > 800000) cell = Math.sqrt((spanX * spanZ) / 800000);
+      const originX = minX - cell;
+      const originZ = minZ - cell;
+      const nx = Math.max(1, Math.ceil((maxX - originX) / cell) + 1);
+      const nz = Math.max(1, Math.ceil((maxZ - originZ) / cell) + 1);
+      const cols = new Map();
+      const rowBuckets = new Array(nz);
+      const rowsUsed = [];
+      for (let iz = 0; iz < nz; iz++) rowBuckets[iz] = [];
+
+      const spanLayers = new Array(cache.layers.length);
+
+      function raster(layer) {
+        const out = new Array(nz);
+        const segs = [];
+        (layer.loops || []).forEach((loop) => {
+          if (!loop.closed) return;
+          const p = loop.pts;
+          const n = p.length / 2;
+          for (let i = 0; i < n; i++) {
+            const j = (i + 1) % n;
+            segs.push(p[i * 2], p[i * 2 + 1], p[j * 2], p[j * 2 + 1]);
+          }
+        });
+        if (!segs.length) return out;
+        rowsUsed.length = 0;
+        for (let s = 0; s < segs.length; s += 4) {
+          const z0 = segs[s + 1], z1 = segs[s + 3];
+          let iz0 = Math.floor((Math.min(z0, z1) - originZ) / cell);
+          let iz1 = Math.floor((Math.max(z0, z1) - originZ) / cell);
+          if (iz1 < 0 || iz0 >= nz) continue;
+          if (iz0 < 0) iz0 = 0;
+          if (iz1 >= nz) iz1 = nz - 1;
+          for (let iz = iz0; iz <= iz1; iz++) {
+            const row = rowBuckets[iz];
+            if (!row.length) rowsUsed.push(iz);
+            row.push(s);
+          }
+        }
+        const hits = [];
+        for (let u = 0; u < rowsUsed.length; u++) {
+          const iz = rowsUsed[u];
+          const list = rowBuckets[iz];
+          const z = originZ + (iz + 0.5) * cell;
+          hits.length = 0;
+          for (let k = 0; k < list.length; k++) {
+            const s = list[k];
+            const z0 = segs[s + 1], z1 = segs[s + 3];
+            if ((z0 < z && z1 < z) || (z0 > z && z1 > z) || z0 === z1) continue;
+            const t = (z - z0) / (z1 - z0);
+            if (t < 0 || t > 1) continue;
+            hits.push(segs[s] + (segs[s + 2] - segs[s]) * t);
+          }
+          list.length = 0;
+          if (hits.length < 2) continue;
+          hits.sort((a, b) => a - b);
+          let w = 0;
+          for (let i = 0; i < hits.length; i++) {
+            if (w && hits[i] - hits[w - 1] <= 0.02) continue;
+            hits[w++] = hits[i];
+          }
+          hits.length = w;
+          if (hits.length < 2) continue;
+          const xs = [];
+          for (let i = 0; i + 1 < hits.length; i += 2) {
+            if (hits[i + 1] - hits[i] < 0.2) continue;
+            xs.push(hits[i], hits[i + 1]);
+          }
+          if (xs.length) out[iz] = xs;
+        }
+        return out;
+      }
+
+      function runsAt(ix, iz) {
+        const key = ix + ',' + iz;
+        const e = cols.get(key);
+        if (e) return e.runs;
+        const x = originX + (ix + 0.5) * cell;
+        const runs = [];
+        let open = null;
+        for (let li = 0; li < spanLayers.length; li++) {
+          const xs = spanLayers[li] && spanLayers[li][iz];
+          let inside = false;
+          if (xs) {
+            for (let i = 0; i < xs.length; i += 2) {
+              if (x >= xs[i] && x <= xs[i + 1]) { inside = true; break; }
+            }
+          }
+          if (inside) {
+            const y1 = cache.layers[li].z;
+            if (open) open.y1 = y1;
+            else {
+              open = { y0: y1 - cache.layers[li].height, y1 };
+              runs.push(open);
+            }
+          } else open = null;
+        }
+        cols.set(key, { runs });
+        return runs;
+      }
+
+      function columnContains(ix, iz, y) {
+        const runs = runsAt(ix, iz);
+        for (let i = 0; i < runs.length; i++) {
+          if (y > runs[i].y0 + 0.08 && y < runs[i].y1 - 0.08) return true;
+        }
+        return false;
+      }
+
+      function landHeight(x, z, y) {
+        const ix = Math.floor((x - originX) / cell);
+        const iz = Math.floor((z - originZ) / cell);
+        const runs = runsAt(ix, iz);
+        let best = 0;
+        for (let i = 0; i < runs.length; i++) {
+          const top = runs[i].y1;
+          if (top < y - 0.12 && top > best) best = top;
+        }
+        return best;
+      }
+
+      function hitsModel(x, z, y, r) {
+        const rad = Math.max(0, r || 0) + (SLICE.xyDistance || 0);
+        const samples = rad < cell * 0.6 ? 1 : 5;
+        for (let s = 0; s < samples; s++) {
+          const ang = s / samples * Math.PI * 2;
+          const dist = s === 0 ? 0 : rad;
+          const ix = Math.floor((x + Math.cos(ang) * dist - originX) / cell);
+          const iz = Math.floor((z + Math.sin(ang) * dist - originZ) / cell);
+          if (columnContains(ix, iz, y)) return true;
+        }
+        return false;
+      }
+
+      const regions = [];
+      for (let li = 0; li < cache.layers.length; li++) spanLayers[li] = raster(cache.layers[li]);
+
+      function coverIntervals(prevMap, iz, cover) {
+        const rad = Math.max(0, Math.ceil(cover / cell));
+        const parts = [];
+        for (let dz = -rad; dz <= rad; dz++) {
+          const dist = Math.abs(dz) * cell;
+          if (dist > cover) continue;
+          const xs = prevMap[iz + dz];
+          if (!xs) continue;
+          const extra = Math.sqrt(Math.max(0, cover * cover - dist * dist));
+          for (let i = 0; i < xs.length; i += 2) parts.push([xs[i] - extra, xs[i + 1] + extra]);
+        }
+        if (!parts.length) return [];
+        parts.sort((a, b) => a[0] - b[0]);
+        const out = [];
+        let a = parts[0][0];
+        let b = parts[0][1];
+        for (let i = 1; i < parts.length; i++) {
+          if (parts[i][0] <= b + 0.05) b = Math.max(b, parts[i][1]);
+          else { out.push(a, b); a = parts[i][0]; b = parts[i][1]; }
+        }
+        out.push(a, b);
+        return out;
+      }
+
+      function subtractPairs(xs, blocked) {
+        const out = [];
+        for (let i = 0; i < xs.length; i += 2) {
+          let bits = [[xs[i], xs[i + 1]]];
+          for (let b = 0; b < blocked.length && bits.length; b += 2) {
+            const ba = blocked[b];
+            const bb = blocked[b + 1];
+            const next = [];
+            for (let p = 0; p < bits.length; p++) {
+              const a = bits[p][0];
+              const c = bits[p][1];
+              if (bb <= a || ba >= c) { next.push(bits[p]); continue; }
+              if (ba > a + 0.05) next.push([a, ba]);
+              if (bb < c - 0.05) next.push([bb, c]);
+            }
+            bits = next;
+          }
+          for (let p = 0; p < bits.length; p++) {
+            if (bits[p][1] - bits[p][0] > 0.25) out.push(bits[p][0], bits[p][1]);
+          }
+        }
+        return out;
+      }
+
+      for (let li = 1; li < cache.layers.length; li++) {
+        const layer = cache.layers[li];
+        const cur = spanLayers[li];
+        const prevMap = spanLayers[li - 1];
+        if (!cur || layer.z <= 0.4) continue;
+        const h = layer.height || SLICE.layerHeight;
+        const cover = h / Math.tan(angle);
+        const keys = [];
+        for (let iz = 0; iz < nz; iz++) {
+          const xs = cur[iz];
+          if (!xs) continue;
+          const blocked = prevMap ? coverIntervals(prevMap, iz, cover) : [];
+          const open = subtractPairs(xs, blocked);
+          for (let p = 0; p < open.length; p += 2) {
+            let ix0 = Math.floor((open[p] - originX) / cell);
+            let ix1 = Math.floor((open[p + 1] - originX) / cell);
+            if (ix0 < 0) ix0 = 0;
+            if (ix1 >= nx) ix1 = nx - 1;
+            for (let ix = ix0; ix <= ix1; ix++) keys.push(ix + ',' + iz);
+          }
+        }
+        if (keys.length) {
+          const pending = new Set(keys);
+          const minCells = Math.max(3, Math.round(2 / (cell * cell)));
+          while (pending.size) {
+            const start = pending.values().next().value;
+            pending.delete(start);
+            const group = [start];
+            const q = [start];
+            while (q.length) {
+              const cur = q.pop();
+              const comma = cur.indexOf(',');
+              const ix = +cur.slice(0, comma);
+              const iz = +cur.slice(comma + 1);
+              for (let dz = -1; dz <= 1; dz++) {
+                for (let dx = -1; dx <= 1; dx++) {
+                  if (!dx && !dz) continue;
+                  const nk = (ix + dx) + ',' + (iz + dz);
+                  if (!pending.has(nk)) continue;
+                  pending.delete(nk);
+                  group.push(nk);
+                  q.push(nk);
+                }
+              }
+            }
+            if (group.length < minCells) continue;
+            const cells = group.map((key) => {
+              const comma = key.indexOf(',');
+              const ix = +key.slice(0, comma);
+              const iz = +key.slice(comma + 1);
+              return {
+                ix, iz,
+                x: originX + (ix + 0.5) * cell,
+                z: originZ + (iz + 0.5) * cell
+              };
+            });
+            regions.push({ index: li, cells });
+          }
+        }
+      }
+
+      function radiusAt(dtt, h) {
+        const lw = SLICE.supportLineWidth;
+        const stepH = Math.max(h, 0.04);
+        const minR = Math.max(lw * 0.5, SLICE.tipDiameter * 0.5);
+        const branchR = Math.max(minR, SLICE.branchDiameter * 0.5);
+        const tipLayers = Math.max(1, Math.round(Math.max((branchR - minR) / (lw / 3), branchR / stepH)));
+        const inc = Math.tan((SLICE.diameterAngle || 5) * Math.PI / 180) * stepH;
+        if (dtt <= tipLayers) return minR + (branchR - minR) * (dtt / tipLayers);
+        return branchR + (dtt - tipLayers) * inc;
+      }
+
+      function bucket(y) {
+        const key = Math.round(y * 1000);
+        let rec = supportByY.get(key);
+        if (!rec) {
+          rec = { circles: [], lines: [], lineLen: 0, extraLen: 0, extraCount: 0 };
+          supportByY.set(key, rec);
+        }
+        return rec;
+      }
+
+      function thinTips(cells, spacing) {
+        const buckets = new Map();
+        const out = [];
+        for (let i = 0; i < cells.length; i++) {
+          const c = cells[i];
+          const bx = Math.floor(c.x / spacing);
+          const bz = Math.floor(c.z / spacing);
+          let ok = true;
+          for (let dx = -1; dx <= 1 && ok; dx++) {
+            for (let dz = -1; dz <= 1 && ok; dz++) {
+              const list = buckets.get((bx + dx) + ',' + (bz + dz));
+              if (!list) continue;
+              for (let t = 0; t < list.length; t++) {
+                if (Math.hypot(list[t].x - c.x, list[t].z - c.z) < spacing) { ok = false; break; }
+              }
+            }
+          }
+          if (!ok) continue;
+          const key = bx + ',' + bz;
+          let list = buckets.get(key);
+          if (!list) { list = []; buckets.set(key, list); }
+          list.push(c);
+          out.push(c);
+        }
+        return out;
+      }
+
+      const lw = SLICE.supportLineWidth;
+      const connect = lw * 100 / Math.max(SLICE.topRate || 30, 1) + Math.max((SLICE.tipDiameter || lw) - lw, 0);
+      let totalCells = 0;
+      regions.forEach((region) => { totalCells += region.cells.length; });
+      let tipSpacing = Math.max(connect, cell);
+      if (totalCells * cell * cell > tipSpacing * tipSpacing * 4000) {
+        tipSpacing = Math.sqrt(totalCells * cell * cell / 4000);
+      }
+
+      const ifaceSets = new Map();
+      function addIfaceCell(k, ix, iz) {
+        if (k < 0 || k >= cache.layers.length) return;
+        if (columnContains(ix, iz, cache.layers[k].z)) return;
+        let set = ifaceSets.get(k);
+        if (!set) { set = new Set(); ifaceSets.set(k, set); }
+        set.add(ix + ',' + iz);
+      }
+
+      const bornAt = new Map();
+      let maxStart = -1;
+      let tipCount = 0;
+      regions.forEach((region) => {
+        const i = region.index;
+        const underside = cache.layers[i].z - cache.layers[i].height;
+        const limit = underside - SLICE.supportTopGap + 1e-3;
+        let k = i - 1;
+        while (k >= 0 && cache.layers[k].z > limit) k--;
+        if (k < 0) return;
+        for (let t = 0; t < (SLICE.interfaceLayers || 2); t++) {
+          region.cells.forEach((c) => addIfaceCell(k - t, c.ix, c.iz));
+        }
+        const branchAt = k - (SLICE.interfaceLayers || 2);
+        const thinned = thinTips(region.cells, tipSpacing);
+        tipCount += thinned.length;
+        if (branchAt < 0) return;
+        thinned.forEach((c) => {
+          let list = bornAt.get(branchAt);
+          if (!list) { list = []; bornAt.set(branchAt, list); }
+          list.push(c);
+          if (branchAt > maxStart) maxStart = branchAt;
+        });
+      });
+
+      ifaceSets.forEach((set, k) => {
+        const y = cache.layers[k].z;
+        const spacing = Math.max(0.2, SLICE.interfaceSpacing || 0.5);
+        const rec = bucket(y);
+        rec.lineLen += set.size * cell * cell / spacing;
+        const rows = new Map();
+        set.forEach((key) => {
+          const comma = key.indexOf(',');
+          const ix = +key.slice(0, comma);
+          const iz = +key.slice(comma + 1);
+          let row = rows.get(iz);
+          if (!row) { row = []; rows.set(iz, row); }
+          row.push(ix);
+        });
+        const nLines = Math.max(1, Math.round(cell / spacing));
+        const step = cell / nLines;
+        rows.forEach((ixs, iz) => {
+          ixs.sort((a, b) => a - b);
+          let start = ixs[0];
+          let prev = ixs[0];
+          const spans = [];
+          for (let i = 1; i <= ixs.length; i++) {
+            if (i === ixs.length || ixs[i] > prev + 1) {
+              spans.push([start, prev]);
+              if (i < ixs.length) start = ixs[i];
+            }
+            if (i < ixs.length) prev = ixs[i];
+          }
+          const z0 = originZ + iz * cell;
+          spans.forEach(([a, b]) => {
+            const x0 = originX + a * cell;
+            const x1 = originX + (b + 1) * cell;
+            for (let s = 0; s < nLines; s++) {
+              const z = z0 + step * (s + 0.5);
+              rec.lines.push(x0, z, x1, z);
+            }
+          });
+        });
+      });
+
+      const finished = [];
+      const feet = [];
+      const P = [];
+      const I = [];
+
+      function remember(path) {
+        if (!path || path.length < 2) return;
+        const slim = [];
+        const step = Math.max(1, Math.ceil(path.length / 70));
+        for (let i = 0; i < path.length; i += step) slim.push(path[i]);
+        const last = path[path.length - 1];
+        if (slim[slim.length - 1] !== last) slim.push(last);
+        finished.push(slim);
+      }
+
+      function addBrim(x, z, y, r) {
+        for (let i = 0; i < feet.length; i++) {
+          if (Math.abs(feet[i].y - y) < 0.5 && Math.hypot(feet[i].x - x, feet[i].z - z) < Math.max(4, r * 2)) return;
+        }
+        feet.push({ x, z, y });
+        const loops = Math.max(1, Math.round((SLICE.brimWidth || 0) / lw));
+        let len = 0;
+        for (let i = 0; i < loops; i++) len += 2 * Math.PI * (r + lw * (i + 0.5));
+        const rec = bucket(y);
+        rec.extraLen += len;
+        rec.extraCount += loops;
+        pushTube(P, I, [
+          { x, y, z, r: r + Math.min(SLICE.brimWidth || 0, 2) },
+          { x, y: y + 0.2, z, r }
+        ]);
+      }
+
+      function cluster(list, h) {
+        if (list.length < 2) return list;
+        const bs = 3;
+        const buckets = new Map();
+        for (let i = 0; i < list.length; i++) {
+          const key = Math.floor(list[i].x / bs) + ',' + Math.floor(list[i].z / bs);
+          let b = buckets.get(key);
+          if (!b) { b = []; buckets.set(key, b); }
+          b.push(i);
+        }
+        const used = new Uint8Array(list.length);
+        const next = [];
+        for (let i = 0; i < list.length; i++) {
+          if (used[i]) continue;
+          used[i] = 1;
+          const group = [i];
+          const q = [i];
+          while (q.length) {
+            const a = q.pop();
+            const na = list[a];
+            const bx = Math.floor(na.x / bs);
+            const bz = Math.floor(na.z / bs);
+            for (let dx = -1; dx <= 1; dx++) {
+              for (let dz = -1; dz <= 1; dz++) {
+                const cand = buckets.get((bx + dx) + ',' + (bz + dz));
+                if (!cand) continue;
+                for (let c = 0; c < cand.length; c++) {
+                  const j = cand[c];
+                  if (used[j]) continue;
+                  const nb = list[j];
+                  const allow = Math.max(0.9, (na.r + nb.r) * 0.55);
+                  if (Math.hypot(na.x - nb.x, na.z - nb.z) <= allow) {
+                    used[j] = 1;
+                    group.push(j);
+                    q.push(j);
+                  }
+                }
+              }
+            }
+          }
+          if (group.length === 1) { next.push(list[i]); continue; }
+          let x = 0, z = 0, dtt = 0;
+          for (let g = 0; g < group.length; g++) {
+            const n = list[group[g]];
+            x += n.x;
+            z += n.z;
+            if (n.dtt > dtt) dtt = n.dtt;
+          }
+          x /= group.length;
+          z /= group.length;
+          const r = radiusAt(dtt, h);
+          const joint = { x, y: list[group[0]].y, z, r };
+          for (let g = 0; g < group.length; g++) {
+            const n = list[group[g]];
+            n.path.push(joint);
+            remember(n.path);
+          }
+          next.push({ x, z, y: joint.y, dtt, r, path: [joint] });
+        }
+        return next;
+      }
+
+      let nodes = [];
+      for (let k = maxStart; k >= 0; k--) {
+        const layer = cache.layers[k];
+        const y = layer.z;
+        const h = layer.height || SLICE.layerHeight;
+        const born = bornAt.get(k) || [];
+        for (let i = 0; i < born.length; i++) {
+          const t = born[i];
+          if (y <= landHeight(t.x, t.z, y + 0.4) + SLICE.bottomGap) continue;
+          if (hitsModel(t.x, t.z, y, SLICE.tipDiameter * 0.5)) continue;
+          const r = radiusAt(0, h);
+          nodes.push({ x: t.x, z: t.z, y, dtt: 0, r, path: [{ x: t.x, y, z: t.z, r }] });
+        }
+        if (!nodes.length) continue;
+        const rec = bucket(y);
+        const seen = new Map();
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          const sk = Math.round(n.x * 2) + ',' + Math.round(n.z * 2);
+          if (seen.has(sk)) continue;
+          seen.set(sk, 1);
+          rec.circles.push({ x: n.x, z: n.z, r: n.r });
+        }
+        if (k === 0) {
+          for (let i = 0; i < nodes.length; i++) {
+            remember(nodes[i].path);
+            addBrim(nodes[i].x, nodes[i].z, y, nodes[i].r);
+          }
+          nodes = [];
+          break;
+        }
+        const nextY = cache.layers[k - 1].z;
+        const drop = Math.max(0.04, y - nextY);
+        const slow = Math.tan((SLICE.preferredAngle || 25) * Math.PI / 180) * drop;
+        const seek = 12;
+        const bs = 4;
+        const nearBuckets = new Map();
+        for (let i = 0; i < nodes.length; i++) {
+          const key = Math.floor(nodes[i].x / bs) + ',' + Math.floor(nodes[i].z / bs);
+          let b = nearBuckets.get(key);
+          if (!b) { b = []; nearBuckets.set(key, b); }
+          b.push(i);
+        }
+        const radB = Math.ceil(seek / bs);
+        const moved = [];
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (nextY <= landHeight(n.x, n.z, n.y) + SLICE.bottomGap) {
+            remember(n.path);
+            addBrim(n.x, n.z, n.y, n.r);
+            continue;
+          }
+          let nx = n.x;
+          let nz = n.z;
+          let bestD = seek;
+          let tx = n.x;
+          let tz = n.z;
+          let found = false;
+          const bx = Math.floor(n.x / bs);
+          const bz = Math.floor(n.z / bs);
+          for (let dx = -radB; dx <= radB; dx++) {
+            for (let dz = -radB; dz <= radB; dz++) {
+              const cand = nearBuckets.get((bx + dx) + ',' + (bz + dz));
+              if (!cand) continue;
+              for (let c = 0; c < cand.length; c++) {
+                const j = cand[c];
+                if (j === i) continue;
+                const d = Math.hypot(n.x - nodes[j].x, n.z - nodes[j].z);
+                if (d > 0.05 && d < bestD) {
+                  bestD = d;
+                  tx = nodes[j].x;
+                  tz = nodes[j].z;
+                  found = true;
+                }
+              }
+            }
+          }
+          if (found) {
+            const step = Math.min(slow, bestD * 0.5);
+            nx += (tx - n.x) / bestD * step;
+            nz += (tz - n.z) / bestD * step;
+          }
+          if (hitsModel(nx, nz, nextY, n.r)) {
+            if (hitsModel(n.x, n.z, nextY, n.r)) {
+              remember(n.path);
+              addBrim(n.x, n.z, n.y, n.r);
+              continue;
+            }
+            nx = n.x;
+            nz = n.z;
+          }
+          const dtt = n.dtt + 1;
+          const r = radiusAt(dtt, h);
+          n.path.push({ x: nx, y: nextY, z: nz, r });
+          moved.push({ x: nx, z: nz, y: nextY, dtt, r, path: n.path });
+        }
+        nodes = cluster(moved, h);
+      }
+      nodes.forEach((n) => remember(n.path));
+      finished.forEach((path) => pushTube(P, I, path));
+
+      if (P.length) {
+        const geom = new THREE.BufferGeometry();
+        geom.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+        geom.setIndex(I.length > 65535 ? new THREE.Uint32BufferAttribute(I, 1) : I);
+        geom.computeVertexNormals();
+        group.add(new THREE.Mesh(geom, new THREE.MeshStandardMaterial({
+          color: 0x6e9eae,
+          roughness: 0.74,
+          metalness: 0.02,
+          side: THREE.DoubleSide
+        })));
+      }
+      return { group, count: tipCount, volumeCm3: 0, edges: [] };
+    }
+
+    function meshPoseKey(mesh) {
+      mesh.updateMatrixWorld(true);
+      const el = mesh.matrixWorld.elements;
+      let key = '';
+      for (let i = 0; i < 16; i++) key += el[i].toFixed(3) + ',';
+      key += `|${SLICE.nozzle}|${SLICE.layerHeight}|${SLICE.initialLayerHeight}|${SLICE.wallLoops}|${SLICE.outerLineWidth}|${SLICE.innerLineWidth}|${SLICE.topLayers}|${SLICE.bottomLayers}`;
+      return key;
+    }
+
+    function layerStack(maxY) {
+      const tops = [];
+      const heights = [];
+      const step = Math.max(SLICE.layerHeight, 0.04);
+      const first = Math.max(SLICE.initialLayerHeight || step, 0.04);
+      let y = 0;
+      let guard = 0;
+      while (y < maxY - 1e-4 && guard++ < 20000) {
+        const h = Math.min(tops.length === 0 ? first : step, maxY - y);
+        if (h < 0.01) break;
+        y += h;
+        tops.push(y);
+        heights.push(h);
+      }
+      if (!tops.length) {
+        tops.push(step);
+        heights.push(step);
+      }
+      return { tops, heights };
+    }
+
+    function firstTopAfter(tops, ymin) {
+      let lo = 0;
+      let hi = tops.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (tops[mid] <= ymin) lo = mid + 1;
+        else hi = mid;
+      }
+      return lo;
+    }
+
+    function buildSliceCache(mesh) {
+      const pos = mesh.geometry.attributes.position;
+      const xyz = new Float32Array(pos.count * 3);
+      const v = new THREE.Vector3();
+      let maxY = 0;
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+        xyz[i * 3] = v.x;
+        xyz[i * 3 + 1] = v.y;
+        xyz[i * 3 + 2] = v.z;
+        if (v.y > maxY) maxY = v.y;
+      }
+      const stack = layerStack(maxY);
+      const tops = stack.tops;
+      const layerHeights = stack.heights;
+      const layerCount = tops.length;
+      const buckets = Array.from({ length: layerCount }, () => []);
+      const triCount = pos.count / 3;
+      for (let t = 0; t < triCount; t++) {
+        const i0 = t * 3, i1 = i0 + 1, i2 = i0 + 2;
+        const y0 = xyz[i0 * 3 + 1], y1 = xyz[i1 * 3 + 1], y2 = xyz[i2 * 3 + 1];
+        const ymin = Math.min(y0, y1, y2), ymax = Math.max(y0, y1, y2);
+        if (ymax - ymin < 1e-6) continue;
+        for (let layer = firstTopAfter(tops, ymin); layer < tops.length; layer++) {
+          const y = tops[layer];
+          if (y >= ymax) break;
+          if (y <= ymin) continue;
+          const pts = [];
+          const verts = [i0, i1, i2, i0];
+          for (let e = 0; e < 3; e++) {
+            const p = verts[e], q = verts[e + 1];
+            const py = xyz[p * 3 + 1], qy = xyz[q * 3 + 1];
+            if ((py < y && qy < y) || (py > y && qy > y) || py === qy) continue;
+            const u = (y - py) / (qy - py);
+            if (u < 0 || u > 1) continue;
+            pts.push([
+              xyz[p * 3] + (xyz[q * 3] - xyz[p * 3]) * u,
+              xyz[p * 3 + 2] + (xyz[q * 3 + 2] - xyz[p * 3 + 2]) * u
+            ]);
+          }
+          if (pts.length < 2) continue;
+          const seg = buckets[layer];
+          seg.push(pts[0][0], pts[0][1], pts[1][0], pts[1][1]);
+        }
+      }
+      const layers = buckets.map((raw, index) => {
+        const loops = chainLoops(raw);
+        const seg = loops.length ? loopsToSeg(loops) : raw;
+        let length = 0;
+        let area = 0;
+        if (loops.length) {
+          loops.forEach((loop) => {
+            if (!loop.closed) return;
+            length += loopLength(loop.pts);
+            area += loopArea(loop.pts);
+          });
+        } else {
+          let area2 = 0;
+          for (let i = 0; i < raw.length; i += 4) {
+            length += Math.hypot(raw[i + 2] - raw[i], raw[i + 3] - raw[i + 1]);
+            area2 += raw[i] * raw[i + 3] - raw[i + 2] * raw[i + 1];
+          }
+          area = Math.abs(area2) * 0.5;
+        }
+        return {
+          z: tops[index],
+          height: layerHeights[index] || SLICE.layerHeight,
+          seg, loops, length, area, solid: false
+        };
+      });
+      const areas = layers.map((layer) => layer.area);
+      for (let i = 0; i < layers.length; i++) {
+        if (areas[i] <= 1) continue;
+        const below = i === 0 ? 0 : areas[i - 1];
+        const above = i + 1 < layers.length ? areas[i + 1] : 0;
+        if (below < areas[i] * 0.55) {
+          for (let k = 0; k < SLICE.bottomLayers && i + k < layers.length; k++) {
+            if (areas[i + k] > 1) layers[i + k].solid = true;
+          }
+        }
+        if (above < areas[i] * 0.55) {
+          for (let k = 0; k < SLICE.topLayers && i - k >= 0; k++) {
+            if (areas[i - k] > 1) layers[i - k].solid = true;
+          }
+        }
+      }
+      return { key: meshPoseKey(mesh), layers, layerCount, maxY };
+    }
+
+    function chainLoops(seg) {
+      const key = (x, z) => `${Math.round(x * 20)},${Math.round(z * 20)}`;
+      const pts = new Map();
+      const edges = [];
+      for (let i = 0; i < seg.length; i += 4) {
+        const a = key(seg[i], seg[i + 1]);
+        const b = key(seg[i + 2], seg[i + 3]);
+        if (a === b) continue;
+        if (!pts.has(a)) pts.set(a, [seg[i], seg[i + 1]]);
+        if (!pts.has(b)) pts.set(b, [seg[i + 2], seg[i + 3]]);
+        edges.push([a, b]);
+      }
+      const adj = new Map();
+      edges.forEach((edge, ei) => {
+        if (!adj.has(edge[0])) adj.set(edge[0], []);
+        if (!adj.has(edge[1])) adj.set(edge[1], []);
+        adj.get(edge[0]).push({ to: edge[1], ei });
+        adj.get(edge[1]).push({ to: edge[0], ei });
+      });
+      const used = new Uint8Array(edges.length);
+      const loops = [];
+      for (let ei = 0; ei < edges.length; ei++) {
+        if (used[ei]) continue;
+        const start = edges[ei][0];
+        let cur = start;
+        const loop = [];
+        let closed = false;
+        let guard = 0;
+        while (guard++ < edges.length + 2) {
+          const nexts = adj.get(cur) || [];
+          let next = null;
+          for (let k = 0; k < nexts.length; k++) {
+            if (!used[nexts[k].ei]) { next = nexts[k]; break; }
+          }
+          if (!next) break;
+          used[next.ei] = 1;
+          const p = pts.get(cur);
+          loop.push(p[0], p[1]);
+          cur = next.to;
+          if (cur === start) { closed = true; break; }
+        }
+        if (loop.length >= 4) loops.push({ pts: loop, closed });
+      }
+      return loops;
+    }
+
+    function loopsToSeg(loops) {
+      const seg = [];
+      loops.forEach((loop) => {
+        const pts = loop.pts;
+        const n = pts.length / 2;
+        const last = loop.closed ? n : n - 1;
+        for (let i = 0; i < last; i++) {
+          const j = (i + 1) % n;
+          seg.push(pts[i * 2], pts[i * 2 + 1], pts[j * 2], pts[j * 2 + 1]);
+        }
+      });
+      return seg;
+    }
+
+    function loopLength(pts) {
+      let len = 0;
+      const n = pts.length / 2;
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n;
+        len += Math.hypot(pts[j * 2] - pts[i * 2], pts[j * 2 + 1] - pts[i * 2 + 1]);
+      }
+      return len;
+    }
+
+    function loopArea(pts) {
+      let area = 0;
+      const n = pts.length / 2;
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n;
+        area += pts[i * 2] * pts[j * 2 + 1] - pts[j * 2] * pts[i * 2 + 1];
+      }
+      return Math.abs(area) * 0.5;
+    }
+
+    function insetLoop(pts, dist) {
+      const n = pts.length / 2;
+      if (n < 3 || dist <= 0) return pts.slice();
+      let cx = 0;
+      let cz = 0;
+      for (let i = 0; i < n; i++) { cx += pts[i * 2]; cz += pts[i * 2 + 1]; }
+      cx /= n;
+      cz /= n;
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        const x = pts[i * 2];
+        const z = pts[i * 2 + 1];
+        const dx = cx - x;
+        const dz = cz - z;
+        const len = Math.hypot(dx, dz) || 1;
+        const pull = Math.min(dist, len * 0.45);
+        out.push(x + dx / len * pull, z + dz / len * pull);
+      }
+      return out;
+    }
+
+    function ensureSliceCache() {
+      if (!currentMesh || previewSuspended || transformDragging) return sliceCache;
+      const key = meshPoseKey(currentMesh);
+      if (!sliceCache || sliceCache.key !== key) sliceCache = buildSliceCache(currentMesh);
+      return sliceCache;
+    }
+
+    function hideSliceLines() {
+      if (sliceLines) {
+        scene.remove(sliceLines);
+        sliceLines.geometry.dispose();
+        sliceLines.material.dispose();
+        sliceLines = null;
+      }
+    }
+
+    function applyModelClip(y, enabled) {
+      renderer.localClippingEnabled = enabled;
+      const planes = enabled ? [new THREE.Plane(new THREE.Vector3(0, -1, 0), y)] : null;
+      if (currentMesh && currentMesh.material) currentMesh.material.clippingPlanes = planes;
+      if (supportMeshGroup) {
+        supportMeshGroup.traverse((obj) => {
+          if (obj.material) obj.material.clippingPlanes = planes;
+        });
+      }
+    }
+
+    function setPreviewLook(ghost) {
+      if (!currentMesh || !currentMesh.material) return;
+      const mat = currentMesh.material;
+      mat.transparent = ghost;
+      mat.opacity = ghost ? 0.38 : 1;
+      mat.depthWrite = !ghost;
+      mat.needsUpdate = true;
+    }
+
+    function infillSegments(layer, spacing, grid) {
+      const seg = layer.seg;
+      if (!seg.length || spacing <= 0) return [];
+      const out = [];
+      function addAngle(angle) {
+        const dirX = Math.cos(angle), dirZ = Math.sin(angle);
+        const nX = -dirZ, nZ = dirX;
+        let minP = Infinity, maxP = -Infinity;
+        for (let i = 0; i < seg.length; i += 2) {
+          const p = seg[i] * nX + seg[i + 1] * nZ;
+          if (p < minP) minP = p;
+          if (p > maxP) maxP = p;
+        }
+        for (let p = minP + spacing * 0.5; p < maxP - spacing * 0.15; p += spacing) {
+          const hits = [];
+          for (let i = 0; i < seg.length; i += 4) {
+            const x0 = seg[i], z0 = seg[i + 1], x1 = seg[i + 2], z1 = seg[i + 3];
+            const a = x0 * nX + z0 * nZ;
+            const b = x1 * nX + z1 * nZ;
+            if ((a < p && b < p) || (a > p && b > p) || a === b) continue;
+            const u = (p - a) / (b - a);
+            if (u < 0 || u > 1) continue;
+            const hx = x0 + (x1 - x0) * u;
+            const hz = z0 + (z1 - z0) * u;
+            hits.push(hx * dirX + hz * dirZ);
+          }
+          hits.sort((a, b) => a - b);
+          const clean = [];
+          hits.forEach((h) => {
+            if (!clean.length || Math.abs(h - clean[clean.length - 1]) > 0.05) clean.push(h);
+          });
+          for (let i = 0; i + 1 < clean.length; i += 2) {
+            if (clean[i + 1] - clean[i] < 0.4) continue;
+            out.push(
+              clean[i] * dirX + p * nX, clean[i] * dirZ + p * nZ,
+              clean[i + 1] * dirX + p * nX, clean[i + 1] * dirZ + p * nZ
+            );
+          }
+        }
+      }
+      addAngle(Math.PI / 4);
+      if (grid) addAngle(Math.PI / 4 + Math.PI / 2);
+      return out;
+    }
+
+    function refreshSliceView() {
+      const bar = document.getElementById('slice-preview-bar');
+      const legend = document.getElementById('slice-legend');
+      if (!currentMesh) {
+        bar.classList.add('hidden');
+        legend.classList.add('hidden');
+        document.getElementById('route-map-wrap').classList.add('hidden');
+        hideSliceLines();
+        applyModelClip(0, false);
+        setPreviewLook(false);
+        return;
+      }
+      bar.classList.remove('hidden');
+      const cache = ensureSliceCache();
+      const frac = parseFloat(document.getElementById('slice-slider').value) / 100;
+      const showPaths = true;
+      const count = cache ? cache.layerCount : 1;
+      const active = Math.max(0, Math.min(count - 1, Math.round(frac * (count - 1))));
+      const zCut = cache ? cache.layers[active].z : 0;
+      document.getElementById('slice-height-val').textContent = cache
+        ? `第 ${active + 1}/${count} 層 · ${zCut.toFixed(1)} mm`
+        : '全部層';
+      const clip = frac < 0.999;
+      applyModelClip(zCut + 0.05, clip);
+      if (!showPaths || !cache) {
+        legend.classList.add('hidden');
+        document.getElementById('route-map-wrap').classList.add('hidden');
+        hideSliceLines();
+        setPreviewLook(false);
+        return;
+      }
+      legend.classList.remove('hidden');
+      setPreviewLook(true);
+      const positions = [];
+      const colors = [];
+      const addSeg = (x0, y, z0, x1, z1, hex, scale) => {
+        const c = new THREE.Color(hex);
+        positions.push(x0, y, z0, x1, y, z1);
+        colors.push(c.r * scale, c.g * scale, c.b * scale, c.r * scale, c.g * scale, c.b * scale);
+      };
+      cache.layers.forEach((layer, index) => {
+        if (layer.z > zCut + 0.02) return;
+        const hot = index === active ? 1 : 0.45;
+        for (let i = 0; i < layer.seg.length; i += 4) {
+          addSeg(layer.seg[i], layer.z, layer.seg[i + 1], layer.seg[i + 2], layer.seg[i + 3], 0x4ade80, hot);
+        }
+      });
+      const activeLayer = cache.layers[active];
+      const paths = activeLayer ? layerPaths(activeLayer, getInfillRatio()) : null;
+      if (activeLayer && paths) {
+        for (let i = 0; i < paths.innerSeg.length; i += 4) {
+          addSeg(paths.innerSeg[i], activeLayer.z + 0.03, paths.innerSeg[i + 1], paths.innerSeg[i + 2], paths.innerSeg[i + 3], 0xbef264, 1);
+        }
+        for (let i = 0; i < paths.fillSeg.length; i += 4) {
+          addSeg(paths.fillSeg[i], activeLayer.z + 0.04, paths.fillSeg[i + 1], paths.fillSeg[i + 2], paths.fillSeg[i + 3], 0xfbbf24, 1);
+        }
+      }
+      const supDraw = supportBundle(zCut);
+      supDraw.circles.forEach((c) => {
+        const steps = 8;
+        for (let s = 0; s < steps; s++) {
+          const a0 = s / steps * Math.PI * 2;
+          const a1 = (s + 1) / steps * Math.PI * 2;
+          addSeg(c.x + Math.cos(a0) * c.r, zCut + 0.05, c.z + Math.sin(a0) * c.r, c.x + Math.cos(a1) * c.r, c.z + Math.sin(a1) * c.r, 0x38bdf8, 1);
+        }
+      });
+      for (let i = 0; i < supDraw.lines.length; i += 4) {
+        addSeg(supDraw.lines[i], zCut + 0.05, supDraw.lines[i + 1], supDraw.lines[i + 2], supDraw.lines[i + 3], 0x7dd3fc, 1);
+      }
+      hideSliceLines();
+      drawRouteMap(activeLayer, paths);
+      if (!positions.length) return;
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geom.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+      sliceLines = new THREE.LineSegments(geom, new THREE.LineBasicMaterial({ vertexColors: true }));
+      sliceLines.frustumCulled = false;
+      scene.add(sliceLines);
+    }
+
+    function supportBundle(y) {
+      const empty = { circles: [], lines: [], lineLen: 0, extraLen: 0, extraCount: 0 };
+      if (!supportByY || !supportByY.size) return empty;
+      return supportByY.get(Math.round(y * 1000)) || empty;
+    }
+
+    function supportLoopLength(r) {
+      const lw = SLICE.supportLineWidth;
+      const walls = r * 2 + 1e-6 >= (SLICE.doubleWallDiameter || 3) ? 2 : 1;
+      let len = 0;
+      for (let w = 0; w < walls; w++) {
+        const cr = r - lw * (w + 0.5);
+        if (cr < lw * 0.2) len += Math.max(lw, 2 * cr);
+        else len += 2 * Math.PI * cr;
+      }
+      return len;
+    }
+
+    function supportCirclesAt(y) {
+      return supportBundle(y).circles;
+    }
+
+    function insetSeg(layer, dist) {
+      const seg = [];
+      let area = 0;
+      (layer.loops || []).forEach((loop) => {
+        if (!loop.closed) return;
+        const pts = insetLoop(loop.pts, dist);
+        area += loopArea(pts);
+        const n = pts.length / 2;
+        for (let i = 0; i < n; i++) {
+          const j = (i + 1) % n;
+          seg.push(pts[i * 2], pts[i * 2 + 1], pts[j * 2], pts[j * 2 + 1]);
+        }
+      });
+      return { seg, area };
+    }
+
+    function layerPaths(layer, density) {
+      const solid = !!layer.solid || density >= 0.99;
+      const grid = !solid && density > 0.001 && density < 0.99;
+      const spacing = !solid && density <= 0.001
+        ? 0
+        : (solid ? SLICE.solidLineWidth : (2 * SLICE.infillLineWidth / density));
+      const pocket = insetSeg(layer, wallThicknessMm());
+      const fillSeg = spacing > 0 && pocket.area > 0.4 && pocket.area < layer.area
+        ? infillSegments(pocket, spacing, grid)
+        : [];
+      const innerSeg = [];
+      const innerLens = [];
+      let innerLen = 0;
+      (layer.loops || []).forEach((loop) => {
+        if (!loop.closed) return;
+        for (let w = 1; w < SLICE.wallLoops; w++) {
+          const dist = SLICE.outerLineWidth * 0.5 + SLICE.innerLineWidth * (w - 0.5);
+          const inset = insetLoop(loop.pts, dist);
+          const len = loopLength(inset);
+          if (len < 1) continue;
+          innerLens.push(len);
+          innerLen += len;
+          const n = inset.length / 2;
+          for (let i = 0; i < n; i++) {
+            const j = (i + 1) % n;
+            innerSeg.push(inset[i * 2], inset[i * 2 + 1], inset[j * 2], inset[j * 2 + 1]);
+          }
+        }
+      });
+      let fillLen = 0;
+      for (let i = 0; i < fillSeg.length; i += 4) {
+        fillLen += Math.hypot(fillSeg[i + 2] - fillSeg[i], fillSeg[i + 3] - fillSeg[i + 1]);
+      }
+      return {
+        solid,
+        spacing,
+        fillSeg,
+        innerSeg,
+        innerLens,
+        outerLen: layer.length,
+        innerLen,
+        fillLen,
+        support: supportCirclesAt(layer.z),
+        supportLines: supportBundle(layer.z).lines
+      };
+    }
+
+    function drawRouteMap(layer, paths) {
+      const wrap = document.getElementById('route-map-wrap');
+      const canvas = document.getElementById('route-map');
+      const label = document.getElementById('route-map-label');
+      if (!wrap || !canvas || !layer || !paths) {
+        if (wrap) wrap.classList.add('hidden');
+        return;
+      }
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const pts = [];
+      const pushSeg = (seg) => {
+        for (let i = 0; i < seg.length; i += 2) pts.push(seg[i], seg[i + 1]);
+      };
+      pushSeg(layer.seg);
+      pushSeg(paths.innerSeg);
+      pushSeg(paths.fillSeg);
+      pushSeg(paths.supportLines || []);
+      paths.support.forEach((c) => {
+        pts.push(c.x - c.r, c.z - c.r, c.x + c.r, c.z + c.r);
+      });
+      if (pts.length < 2) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      label.textContent = `${layer.z.toFixed(1)} mm${paths.solid ? ' · 實心' : ''}`;
+      let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      for (let i = 0; i < pts.length; i += 2) {
+        minX = Math.min(minX, pts[i]);
+        maxX = Math.max(maxX, pts[i]);
+        minZ = Math.min(minZ, pts[i + 1]);
+        maxZ = Math.max(maxZ, pts[i + 1]);
+      }
+      const span = Math.max(maxX - minX, maxZ - minZ, 1);
+      const pad = 12;
+      const scale = Math.min((w - pad * 2) / span, (h - pad * 2) / span);
+      const ox = (w - (maxX - minX) * scale) / 2;
+      const oy = (h - (maxZ - minZ) * scale) / 2;
+      const X = (x) => ox + (x - minX) * scale;
+      const Y = (z) => oy + (maxZ - z) * scale;
+      const strokeSeg = (seg, color, width) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        for (let i = 0; i < seg.length; i += 4) {
+          ctx.moveTo(X(seg[i]), Y(seg[i + 1]));
+          ctx.lineTo(X(seg[i + 2]), Y(seg[i + 3]));
+        }
+        ctx.stroke();
+      };
+      strokeSeg(paths.fillSeg, '#fbbf24', 1);
+      strokeSeg(paths.supportLines || [], '#7dd3fc', 1);
+      paths.support.forEach((c) => {
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.arc(X(c.x), Y(c.z), Math.max(1.5, c.r * scale), 0, Math.PI * 2);
+        ctx.stroke();
+      });
+      strokeSeg(paths.innerSeg, '#bef264', 1.25);
+      strokeSeg(layer.seg, '#4ade80', 1.6);
+    }
+
+    function quoteFromSlice(mat) {
+      const cache = ensureSliceCache();
+      if (!cache) return null;
+      const density = getInfillRatio();
+      const flow = mat.flowRatio || 1;
+      let partMm3 = 0;
+      let supportMm3 = 0;
+      let seconds = 0;
+      cache.layers.forEach((layer, index) => {
+        const paths = layerPaths(layer, density);
+        const h = layer.height || SLICE.layerHeight;
+        const fillW = paths.solid ? SLICE.solidLineWidth : SLICE.infillLineWidth;
+        partMm3 += (paths.outerLen * SLICE.outerLineWidth + paths.innerLen * SLICE.innerLineWidth + paths.fillLen * fillW) * h;
+        const outerSpeed = limitedSpeed(index === 0 ? SLICE.initialSpeed : SLICE.outerWallSpeed, SLICE.outerLineWidth, mat, h);
+        const innerSpeed = limitedSpeed(index === 0 ? SLICE.initialSpeed : SLICE.innerWallSpeed, SLICE.innerLineWidth, mat, h);
+        const fillSpeed = limitedSpeed(
+          index === 0 ? SLICE.initialSpeed : (paths.solid ? SLICE.topSpeed : SLICE.infillSpeed),
+          fillW,
+          mat,
+          h
+        );
+        const fillAccel = paths.solid ? SLICE.topAccel : SLICE.infillAccel;
+        let layerSeconds = 0;
+        let extrude = 0;
+        if (paths.outerLen > 0.2) {
+          layerSeconds += moveSeconds(paths.outerLen, outerSpeed, SLICE.outerAccel);
+          extrude += paths.outerLen;
+        }
+        (paths.innerLens || []).forEach((len) => {
+          if (len > 0.2) {
+            layerSeconds += moveSeconds(len, innerSpeed, SLICE.innerAccel);
+            extrude += len;
+          }
+        });
+        if (paths.fillLen > 0.2) {
+          const lines = Math.max(1, paths.fillSeg.length / 4);
+          layerSeconds += lines * moveSeconds(paths.fillLen / lines, fillSpeed, fillAccel);
+          layerSeconds += lines * moveSeconds(Math.max(paths.spacing, 0.4), SLICE.travelSpeed, SLICE.travelAccel);
+          extrude += paths.fillLen;
+        }
+        const bundle = supportBundle(layer.z);
+        bundle.circles.forEach((c) => {
+          const len = supportLoopLength(c.r);
+          const speed = limitedSpeed(c.r < 0.55 ? SLICE.supportInterfaceSpeed : SLICE.supportSpeed, SLICE.supportLineWidth, mat, h);
+          layerSeconds += moveSeconds(len, speed, SLICE.supportAccel);
+          supportMm3 += len * SLICE.supportLineWidth * h;
+          extrude += len;
+        });
+        if (bundle.lineLen > 0.2) {
+          const pieces = Math.max(1, Math.round(bundle.lines.length / 4) || 1);
+          const speed = limitedSpeed(SLICE.supportInterfaceSpeed, SLICE.supportLineWidth, mat, h);
+          layerSeconds += pieces * moveSeconds(bundle.lineLen / pieces, speed, SLICE.supportAccel);
+          supportMm3 += bundle.lineLen * SLICE.supportLineWidth * h;
+          extrude += bundle.lineLen;
+        }
+        if (bundle.extraLen > 0.2) {
+          const pieces = Math.max(1, bundle.extraCount || 1);
+          const speed = limitedSpeed(SLICE.supportSpeed, SLICE.supportLineWidth, mat, h);
+          layerSeconds += pieces * moveSeconds(bundle.extraLen / pieces, speed, SLICE.supportAccel);
+          supportMm3 += bundle.extraLen * SLICE.supportLineWidth * h;
+          extrude += bundle.extraLen;
+        }
+        if (extrude > 0.2) {
+          const slowCap = extrude / Math.max(mat.minSpeed || 10, 1);
+          layerSeconds = Math.max(layerSeconds, Math.min(mat.minLayer || 0, Math.max(layerSeconds, slowCap)));
+        }
+        seconds += layerSeconds;
+      });
+      const factor = mat.density * flow / 1000;
+      return { partGrams: partMm3 * factor, supportGrams: supportMm3 * factor, seconds };
+    }
+
+    // --- 11. 決策指標更新 ---
+    function formatDuration(seconds) {
+      const safe = Math.max(0, seconds);
+      if (safe < 90) return `${Math.max(1, Math.round(safe))} 秒`;
+      const minutes = safe / 60;
+      if (minutes < 90) return `${minutes < 10 ? minutes.toFixed(1) : Math.round(minutes)} 分鐘`;
+      const hours = Math.floor(minutes / 60);
+      const rest = Math.round(minutes - hours * 60);
+      return rest ? `${hours} 小時 ${rest} 分鐘` : `${hours} 小時`;
+    }
+
+    function getInfillRatio() {
+      const el = document.getElementById('infill-slider');
+      const pct = el ? parseFloat(el.value) : 15;
+      return (isFinite(pct) ? pct : 15) / 100;
+    }
+
+    function getScaleFactor() {
+      if (!currentMesh) return 1;
+      return Math.abs(currentMesh.scale.x * currentMesh.scale.y * currentMesh.scale.z) || 1;
+    }
+
+    function getScaledVolume() {
+      return modelVolume * getScaleFactor();
+    }
+
+    let latestQuote = null;
+    let lastSliceQuote = null;
+
+    function syncSliceToEstimator(matKey, grams, hours) {
+      const materialEl = document.getElementById('material');
+      const weightEl = document.getElementById('weight');
+      const hoursEl = document.getElementById('hours');
+      if (materialEl && [...materialEl.options].some((opt) => opt.value === matKey)) {
+        materialEl.value = matKey;
+      }
+      if (weightEl) weightEl.value = String(Math.round(grams * 10) / 10);
+      if (hoursEl && hours > 0) {
+        hoursEl.value = String(Math.max(0.1, Math.round(hours * 10) / 10));
+      }
+      if (typeof calculatePrice === 'function') calculatePrice();
+    }
+
+    const QUOTE_MULTIPLIER = 2;
+    const TIME_FACTOR = 2;
+
+    function estimateSellPrice(mat, grams, seconds) {
+      const billedGrams = Math.round(grams * 10) / 10;
+      const hours = Math.round((seconds / 3600) * 10) / 10;
+      const billedHours = hours > 0 ? Math.max(0.1, hours) : 0;
+      return Math.round((billedGrams * mat.price + billedHours * mat.hourlyRate) * QUOTE_MULTIPLIER);
+    }
+
+    function distanceOutsideLayer(x, z, loops) {
+      let inside = false;
+      let best = Infinity;
+      for (let L = 0; L < loops.length; L++) {
+        const loop = loops[L];
+        if (!loop.closed || !loop.pts) continue;
+        const p = loop.pts;
+        const n = p.length / 2;
+        const stride = Math.max(1, Math.floor(n / 160));
+        for (let i = 0; i < n; i += stride) {
+          const j = (i + stride) % n;
+          const x0 = p[i * 2], z0 = p[i * 2 + 1];
+          const x1 = p[j * 2], z1 = p[j * 2 + 1];
+          const dx = x1 - x0, dz = z1 - z0;
+          const l2 = dx * dx + dz * dz;
+          let t = l2 > 1e-8 ? ((x - x0) * dx + (z - z0) * dz) / l2 : 0;
+          if (t < 0) t = 0;
+          else if (t > 1) t = 1;
+          const d = Math.hypot(x - (x0 + dx * t), z - (z0 + dz * t));
+          if (d < best) best = d;
+          if ((z0 > z) !== (z1 > z)) {
+            const xint = (z1 - z0) !== 0 ? x0 + (x1 - x0) * (z - z0) / (z1 - z0) : x0;
+            if (x < xint) inside = !inside;
+          }
+        }
+      }
+      return inside ? 0 : best;
+    }
+
+    function measureOverhang(cache) {
+      const none = { hit: false };
+      if (!cache || !cache.layers || cache.layers.length < 2) return none;
+      const angle = (SLICE.supportAngle || 30) * Math.PI / 180;
+      const tan = Math.tan(angle) || 0.01;
+      let hitLayers = 0;
+      for (let i = 1; i < cache.layers.length; i += 3) {
+        const layer = cache.layers[i];
+        const prev = cache.layers[i - 1];
+        if (!layer || !prev || layer.z <= 0.4 || !layer.loops || !prev.loops) continue;
+        const cover = (layer.height || SLICE.layerHeight) / tan + 0.35;
+        const prevLoops = prev.loops.filter((loop) => loop.closed && loop.pts);
+        if (!prevLoops.length) {
+          hitLayers++;
+          if (hitLayers >= 2) return { hit: true };
+          continue;
+        }
+        let tested = 0;
+        let bad = 0;
+        for (let L = 0; L < layer.loops.length && tested < 72; L++) {
+          const loop = layer.loops[L];
+          if (!loop.closed || !loop.pts) continue;
+          const p = loop.pts;
+          const n = p.length / 2;
+          let carry = 99;
+          for (let k = 0; k < n && tested < 72; k++) {
+            const j = (k + 1) % n;
+            const x0 = p[k * 2], z0 = p[k * 2 + 1];
+            const x1 = p[j * 2], z1 = p[j * 2 + 1];
+            carry += Math.hypot(x1 - x0, z1 - z0);
+            if (carry < 4) continue;
+            carry = 0;
+            tested++;
+            if (distanceOutsideLayer(x0, z0, prevLoops) > cover) bad++;
+          }
+        }
+        if (tested >= 6 && bad >= 3 && bad / tested >= 0.12) {
+          hitLayers++;
+          if (hitLayers >= 2) return { hit: true };
+        }
+      }
+      return none;
+    }
+
+    function updateOverhangWarning(cache) {
+      const el = document.getElementById('overhang-warning');
+      if (!el) return false;
+      if (!currentMesh || !cache) {
+        el.classList.add('hidden');
+        placeOverhangWarning();
+        return false;
+      }
+      currentMesh.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(currentMesh);
+      const floating = box.min.y > 1;
+      const overhang = measureOverhang(cache).hit;
+      if (!floating && !overhang) {
+        el.classList.add('hidden');
+        placeOverhangWarning();
+        return false;
+      }
+      const supportOn = document.getElementById('tree-support-toggle').checked;
+      const parts = [];
+      if (floating) parts.push('模型沒有貼在底板上');
+      if (overhang) parts.push(supportOn ? '有傾斜小於 30° 的懸空，樹狀支撐已算進去' : '有傾斜小於 30° 的懸空，建議開啟樹狀支撐');
+      el.textContent = parts.join('。');
+      el.classList.remove('hidden');
+      placeOverhangWarning();
+      return true;
+    }
+
+    function updateDecisionMetrics(options) {
+      const priceOnly = !!(options && options.priceOnly);
+      const go = () => {
+        const matKey = document.getElementById('material-select').value;
+        const mat = MATERIALS[matKey];
+        if (modelVolume > 0 && currentMesh) {
+          const quote = priceOnly && lastSliceQuote ? lastSliceQuote : quoteFromSlice(mat);
+          if (!priceOnly) lastSliceQuote = quote;
+          const partWeight = quote ? quote.partGrams : 0;
+          supportVolumeGrams = quote ? quote.supportGrams : 0;
+          const gramText = (grams) => (Math.round(grams * 10) / 10).toFixed(1);
+          document.getElementById('stat-weight').textContent = `${gramText(partWeight)} g`;
+          document.getElementById('stat-support-weight').textContent = supportVolumeGrams > 0.05
+            ? `支撐 ${gramText(supportVolumeGrams)} g`
+            : '支撐 0 g';
+          const seconds = (quote ? quote.seconds : 0) * TIME_FACTOR;
+          document.getElementById('stat-hours').textContent = formatDuration(seconds || 0);
+          const priceEl = document.getElementById('stat-price');
+          if (priceEl) {
+            const totalGrams = partWeight + supportVolumeGrams;
+            const price = estimateSellPrice(mat, totalGrams, seconds || 0);
+            priceEl.textContent = `NT$ ${price.toLocaleString('zh-TW')}`;
+          }
+          const overhang = updateOverhangWarning(lastSliceQuote ? ensureSliceCache() : null);
+          const note = document.getElementById('slice-sync-note');
+          if (note) {
+            note.textContent = overhang
+              ? '工時已抓兩倍，未稅價格再乘 ×2。上方有懸空提示。'
+              : '工時已抓兩倍。未稅試算，價格已乘 ×2。正式報價請傳檔。';
+          }
+          syncSliceToEstimator(matKey, partWeight + supportVolumeGrams, (seconds || 0) / 3600);
+        } else if (!priceOnly) {
+          lastSliceQuote = null;
+          updateOverhangWarning(null);
+        }
+        if (!priceOnly) refreshSliceView();
+      };
+      if (priceOnly || sliceRunning || !currentMesh || !(modelVolume > 0)) go();
+      else runSlice(go);
+    }
+
+    document.getElementById('material-select').addEventListener('change', () => {
+      updateDecisionMetrics();
+    });
+
+    function nozzleProfile(nozzle) {
+      if (nozzle <= 0.25) {
+        return {
+          nozzle: 0.2,
+          wallLoops: 4,
+          outerLineWidth: 0.22,
+          innerLineWidth: 0.25,
+          infillLineWidth: 0.22,
+          solidLineWidth: 0.22,
+          supportLineWidth: 0.2,
+          outerWallSpeed: 100,
+          innerWallSpeed: 150,
+          infillSpeed: 120,
+          solidSpeed: 150,
+          topSpeed: 100,
+          initialSpeed: 40,
+          outerAccel: 5000,
+          innerAccel: 5000,
+          infillAccel: 8000,
+          tipDiameter: 0.4,
+          branchDiameter: 1,
+          doubleWallDiameter: 1.5,
+          initialLayerHeight: 0.1
+        };
+      }
+      return {
+        nozzle: 0.4,
+        wallLoops: 2,
+        outerLineWidth: 0.42,
+        innerLineWidth: 0.45,
+        infillLineWidth: 0.45,
+        solidLineWidth: 0.42,
+        supportLineWidth: 0.42,
+        outerWallSpeed: 200,
+        innerWallSpeed: 250,
+        infillSpeed: 270,
+        solidSpeed: 250,
+        topSpeed: 200,
+        initialSpeed: 60,
+        outerAccel: 3000,
+        innerAccel: 3000,
+        infillAccel: 10000,
+        tipDiameter: 0.8,
+        branchDiameter: 2,
+        doubleWallDiameter: 3,
+        initialLayerHeight: 0.2
+      };
+    }
+
+    const LAYER_TUNE = {
+      0.4: {
+        0.08: { topLayers: 9, bottomLayers: 7, infillSpeed: 350, supportLineWidth: 0.4, initialLayerHeight: 0.2 },
+        0.16: { topLayers: 5, bottomLayers: 4, infillSpeed: 300, supportLineWidth: 0.4, initialLayerHeight: 0.2 },
+        0.2: { topLayers: 5, bottomLayers: 3, infillSpeed: 270, supportLineWidth: 0.42, initialLayerHeight: 0.2 },
+        0.24: { topLayers: 5, bottomLayers: 3, infillSpeed: 250, supportLineWidth: 0.4, initialLayerHeight: 0.2 }
+      },
+      0.2: {
+        0.08: { topLayers: 7, bottomLayers: 5, initialLayerHeight: 0.1 },
+        0.16: { topLayers: 4, bottomLayers: 3, initialLayerHeight: 0.1 }
+      }
+    };
+
+    function syncLayerOptions() {
+      const nozzle = parseFloat(document.getElementById('nozzle-select').value);
+      const sel = document.getElementById('layer-height-select');
+      [...sel.options].forEach((opt) => {
+        const mm = parseFloat(opt.value);
+        const ok = mm <= nozzle * 0.8 + 1e-4;
+        opt.disabled = !ok;
+        opt.textContent = `${mm.toFixed(2)} mm${ok ? '' : '（超過噴嘴）'}`;
+      });
+    }
+
+    function applyProcess() {
+      const nozzle = parseFloat(document.getElementById('nozzle-select').value);
+      const sel = document.getElementById('layer-height-select');
+      syncLayerOptions();
+      if (sel.selectedOptions[0] && sel.selectedOptions[0].disabled) {
+        const enabled = [...sel.options].filter((opt) => !opt.disabled);
+        if (enabled.length) sel.value = enabled[enabled.length - 1].value;
+      }
+      const mm = parseFloat(sel.value);
+      const family = nozzle <= 0.25 ? 0.2 : 0.4;
+      const tune = (LAYER_TUNE[family] && LAYER_TUNE[family][mm]) || {};
+      Object.assign(SLICE, nozzleProfile(nozzle), tune, {
+        layerHeight: mm,
+        supportTopGap: mm
+      });
+      sliceCache = null;
+      if (document.getElementById('tree-support-toggle').checked && currentMesh) refreshTreeSupports();
+      else updateDecisionMetrics();
+    }
+
+    syncLayerOptions();
+    document.getElementById('nozzle-select').addEventListener('change', applyProcess);
+    document.getElementById('layer-height-select').addEventListener('change', applyProcess);
+
+    document.getElementById('infill-slider').addEventListener('input', (e) => {
+      document.getElementById('infill-val').textContent = `${e.target.value}%`;
+      updateDecisionMetrics();
+    });
+    document.getElementById('tree-support-toggle').addEventListener('change', () => {
+      refreshTreeSupports();
+    });
+    document.getElementById('slice-slider').addEventListener('input', () => {
+      refreshSliceView();
+    });
+
+
+    // 工具列按鈕
+    const btnRotate = document.getElementById('btn-mode-rotate');
+    const btnNone = document.getElementById('btn-mode-none');
+
+    function setActiveModeBtn(activeBtn) {
+      [btnRotate, btnNone].forEach(b => {
+        b.className = 'dock-btn';
+      });
+      activeBtn.className = 'dock-btn on';
+    }
+
+    btnRotate.addEventListener('click', () => {
+      transformControls.setMode('rotate');
+      transformControls.enabled = true;
+      transformControls.visible = true;
+      setActiveModeBtn(btnRotate);
+    });
+
+    btnNone.addEventListener('click', () => {
+      transformControls.enabled = false;
+      transformControls.visible = false;
+      setActiveModeBtn(btnNone);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z')) {
+        if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        e.preventDefault();
+        undoLastAction();
+        return;
+      }
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!currentMesh) return;
+      if (e.key === 'e' || e.key === 'E') btnRotate.click();
+      if (e.key === 'q' || e.key === 'Q') btnNone.click();
+    });
+
+    function onWindowResize() {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    }
+    window.addEventListener('resize', onWindowResize);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      orbitControls.update();
+      renderer.render(scene, camera);
+    }
+
+    updateDecisionMetrics();
+    animate();
+    if (window.ResizeObserver) new ResizeObserver(function () { onWindowResize(); }).observe(container);
   </script>
 </body>
 </html>
