@@ -1223,15 +1223,6 @@
         <strong>切片預覽</strong>
         <span>富嶽複材</span>
       </div>
-      <details class="hud-note">
-        <summary>計算方式</summary>
-        <div class="note-pop">
-          <b>重量、工時和價格怎麼來</b>
-          依每一層的外牆、內牆、填充和支撐走線估算。傾斜小於 30° 的懸空會另外提示。預估工時按切片結果的兩倍計算。預估價格＝（每克單價 × 含支撐重量 ＋ 機時單價 × 這個工時）× 2。
-        </div>
-      </details>
-    </div>
-
     <div id="transform-toolbar" class="hud hidden">
       <button id="btn-mode-rotate" type="button" class="dock-btn on">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0 1 14.93-4M20 12a8 8 0 0 1-14.93 4" /><polyline points="20 4 20 8 16 8" stroke-linecap="round" stroke-linejoin="round" /><polyline points="4 20 4 16 8 16" stroke-linecap="round" stroke-linejoin="round" /><polygon points="12,10 14,12 12,14 10,12" fill="currentColor" stroke="none" /></svg>
@@ -1394,7 +1385,7 @@
     </div>
 
     <section class="readout">
-      <div class="sell-k">預估價格 · 倍率 ×2</div>
+      <div class="sell-k">預估價格</div>
       <div id="stat-price">--</div>
       <div class="metrics">
         <div>
@@ -1407,7 +1398,6 @@
           <div id="stat-hours" class="v">--</div>
         </div>
       </div>
-      <p class="note" id="slice-sync-note">工時已抓兩倍。未稅試算，價格已乘 ×2。正式報價請傳檔。</p>
     </section>
   </aside>
 
@@ -3997,11 +3987,6 @@
           }
           const overhang = updateOverhangWarning(lastSliceQuote ? ensureSliceCache() : null);
           const note = document.getElementById('slice-sync-note');
-          if (note) {
-            note.textContent = overhang
-              ? '工時已抓兩倍，未稅價格再乘 ×2。上方有懸空提示。'
-              : '工時已抓兩倍。未稅試算，價格已乘 ×2。正式報價請傳檔。';
-          }
           syncSliceToEstimator(matKey, partWeight + supportVolumeGrams, (seconds || 0) / 3600);
         } else if (!priceOnly) {
           lastSliceQuote = null;
